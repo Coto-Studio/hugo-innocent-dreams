@@ -1,6 +1,6 @@
 import { afterAll, afterEach, beforeAll, describe, expect, test } from "bun:test";
 import { SCENES } from "../assets/js/dream/story.js";
-import { BROWSER_START_TIMEOUT, openBrowserSite } from "./browser-site.js";
+import { BROWSER_START_TIMEOUT, openBrowserSite, PHONE } from "./browser-site.js";
 
 const SMALL = { width: 320, height: 420 };
 const BLANK_SCREENSHOT = 10_000;
@@ -55,6 +55,13 @@ describe("dream without WebGL", () => {
     expect(screen.words.right).toBeLessThanOrEqual(width);
     expect(screen.arrow.top).toBeGreaterThan(screen.words.bottom);
     expect(screen.arrow.bottom).toBeLessThanOrEqual(height);
+  });
+
+  test("keeps a space between the subtitle's lines when they run together on a phone", async () => {
+    visit = await browserSite.open("/", { viewport: PHONE });
+    const lines = await visit.page.locator("#dream p span").allTextContents();
+    expect(lines.length).toBeGreaterThan(1);
+    expect(await visit.page.locator("#dream p").innerText()).toBe(lines.join(" "));
   });
 
   test("shows the title and the page when scripts are off", async () => {

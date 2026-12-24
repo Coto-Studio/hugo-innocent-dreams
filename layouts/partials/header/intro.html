@@ -13,8 +13,8 @@
                 {{ end }}
             </h1>
             <p>
-                {{ range $i, $e := .description }}
-                    {{ if $i }} <br/> {{ end }} {{ .line | safeHTML }}
+                {{ range .description }}
+                    <span>{{ .line | safeHTML }}</span>
                 {{ end }}
             </p>
         </div>

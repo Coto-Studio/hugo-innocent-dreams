@@ -15,6 +15,39 @@ test("the room stands empty before anyone arrives, and everyone is there before 
   expect(SCENES.complete).toBeLessThan(SCENES.swirl[0]);
 });
 
+const GHOST = { left: 1872, right: 2285 };
+const NOSE = 1821;
+const BACK_OF_HEAD = 1014;
+
+const ghostOn = (width, height) => {
+  const { left, scale, ghost } = compose(width, height);
+  const across = (x) => left + x * scale;
+  const [from, to] = [GHOST.left, GHOST.right].map((x) => across(x * ghost.size + ghost.x));
+  return { from, to, nose: across(NOSE), backOfHead: across(BACK_OF_HEAD) };
+};
+
+test.each([
+  [320, 568],
+  [390, 664],
+  [390, 844],
+  [768, 1024],
+  [1024, 1366],
+])("the ghost stands in front of the man on an upright %d by %d screen", (width, height) => {
+  const { from, to, nose } = ghostOn(width, height);
+  expect(from).toBeGreaterThan(nose);
+  expect(to).toBeLessThan(width);
+});
+
+test.each([
+  [1180, 820],
+  [844, 390],
+  [1920, 1080],
+])("the ghost stands behind the man on a wide %d by %d screen", (width, height) => {
+  const { from, to, backOfHead } = ghostOn(width, height);
+  expect(from).toBeGreaterThan(0);
+  expect(to).toBeLessThan(backOfHead);
+});
+
 test.each([
   [1920, 1080],
   [1180, 820],

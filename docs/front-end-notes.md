@@ -30,6 +30,7 @@ The homepage opens with a picture painted in WebGL from about 91,000 brush strok
 - **`461svh` in `_dream.scss` goes with those times.** `#wrapper` overlaps the dream by one screen, so the page appears after 2.61 screens and arrives at 3.61. The close ends at 3.14. If a scene moves, check that the page still arrives on black.
 - **Everything uses `svh`**, so the picture doesn't jump when a phone's address bar hides.
 - **The page starts slowly and then speeds up.** The script sets `--late`, and the children of `#wrapper` are moved by it. The Menu button is left out, because `translate` on it would fight its fixed position. Moving `#wrapper` itself would do the same.
+- **The ghost changes sides.** On wide screens he stands behind the man, on the left. On upright phones and tablets that side is too narrow, so `UPRIGHT_GHOST` in `story.js` puts him on the right, in front of the man's face.
 - **The dream sits outside `#wrapper`**, whose `overflow: hidden` would stop it from staying in place while the reader scrolls.
 
 ### When it stays still
@@ -50,7 +51,7 @@ With reduced motion, the picture still fades in and out with scrolling, but noth
 - **Its layout**: four 32-bit counts (room, shadow, ghost, man), then 12 planes with one byte per stroke: x low and high, y low and high, angle, length, bend, radius, red minus green, green, blue minus green, and depth. Positions are half scene pixels, stored as the difference from the stroke before. `unpack()` in `painting.js` reads it.
 - **Order matters.** Later strokes cover earlier ones. The packer only swapped strokes that don't touch, so that neighbors in the file are close together and compress well.
 - **The colors of the window and the picture on the wall are in the room's strokes.** No layer goes over them.
-- **The tools that painted it aren't in the repository.** They are in `tmp/prototype/tools/` on Nelson's Mac, with the approved prototype and its earlier versions.
+- **The tools that painted it are on the `dream-prototype` branch**, in `prototypes/dream/`, with the approved prototype and its earlier versions. The README there says how to rebuild the file.
 
 ## Settings
 

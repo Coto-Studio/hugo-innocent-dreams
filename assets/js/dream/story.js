@@ -37,6 +37,7 @@ const WIDE = {
   ghost: { size: 1, x: -1779, y: 67 },
   shadow: { size: 1, x: -54, y: 0 },
 };
+const UPRIGHT_GHOST = { size: 0.8, x: 402, y: 160 };
 const FACE = { x: 1590, y: 850, width: 400, height: 580 };
 const MEMORY = { start: 3.5, end: 0.3, onFace: 0.74 };
 
@@ -56,7 +57,7 @@ export function compose(width, height) {
     scale,
     floor,
     rise,
-    ghost,
+    ghost: height > width ? UPRIGHT_GHOST : ghost,
     shadow,
     left: width / 2 - center * scale,
     top: floor - SCENE.bottom * scale,

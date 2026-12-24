@@ -58,6 +58,8 @@ It lints the JavaScript, then tests the site built with the `main` and `dev` set
 
 A fresh clone needs `git submodule update --init` and `bun install` first. The gate also needs Bun 1.5+, Hugo, Go (for Hugo modules), Dart Sass and Google Chrome.
 
+Pushes to `main` and `dev` run the same gate through the shared `bun-check-v1.yml` workflow, and nothing deploys if it fails. It uses the Hugo version pinned in the `Dockerfile` and the Dart Sass in that image. To update Hugo, change the tag there.
+
 Known violations are recorded in `eslint-suppressions.json` and `tests/site-baseline.json`, and known bugs as `test.failing`. Fix new findings instead of recording them. When you fix a recorded one, remove its entry or its `.failing`.
 
 ## Architecture

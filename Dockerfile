@@ -1,4 +1,4 @@
-FROM ghcr.io/gohugoio/hugo:latest AS build
+FROM ghcr.io/gohugoio/hugo:v0.172.4 AS build
 
 ARG ENVIRONMENT=main
 

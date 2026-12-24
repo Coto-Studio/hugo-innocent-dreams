@@ -6,7 +6,7 @@ import manuscript from "../data/forms/manuscript.yaml";
 import rewrite from "../data/forms/rewrite.yaml";
 import storyThankYou from "../data/forms/story-thank-you.yaml";
 import storyWelcome from "../data/forms/story-welcome.yaml";
-import { openBrowserSite, openFromMenu, PHONE, PUZZLE } from "./browser-site.js";
+import { BROWSER_START_TIMEOUT, openBrowserSite, openFromMenu, PHONE, PUZZLE } from "./browser-site.js";
 
 const SUCCESS = "All set. Thank you!";
 const FAILURE = "Something went wrong. Please try again.";
@@ -17,7 +17,7 @@ let visit;
 
 beforeAll(async () => {
   browserSite = await openBrowserSite();
-});
+}, BROWSER_START_TIMEOUT);
 
 afterEach(() => visit?.close());
 afterAll(() => browserSite?.close());

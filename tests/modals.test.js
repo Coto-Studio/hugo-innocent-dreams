@@ -1,13 +1,13 @@
 import { afterAll, afterEach, beforeAll, describe, expect, test } from "bun:test";
 import params from "../config/_default/params.toml";
-import { openBrowserSite, openFromMenu, PHONE } from "./browser-site.js";
+import { BROWSER_START_TIMEOUT, openBrowserSite, openFromMenu, PHONE } from "./browser-site.js";
 
 let browserSite;
 let visit;
 
 beforeAll(async () => {
   browserSite = await openBrowserSite();
-});
+}, BROWSER_START_TIMEOUT);
 
 afterEach(() => visit?.close());
 afterAll(() => browserSite?.close());

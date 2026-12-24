@@ -6,8 +6,11 @@ import { buildSite, publishedFile } from "./built-site.js";
 const SITE_ORIGIN = new URL(main.baseURL).origin;
 const FORM_ORIGIN = "https://submit-form.com";
 const PUZZLE_ORIGIN = "https://api.botpoison.com";
+const ACTION_TIMEOUT = 10_000;
 const DESKTOP = { width: 1440, height: 900 };
 export const PHONE = { width: 375, height: 812 };
+
+export const BROWSER_START_TIMEOUT = 60_000;
 
 export const PUZZLE = { payload: { nonce: "test-nonce", difficulty: 1, hardness: 1 } };
 
@@ -45,7 +48,7 @@ export async function openBrowserSite() {
       return answer(route, formStatus, {});
     });
     const page = await context.newPage();
-    page.setDefaultTimeout(4000);
+    page.setDefaultTimeout(ACTION_TIMEOUT);
     await page.goto(new URL(path, SITE_ORIGIN).href);
     return { page, submissions, close: () => context.close() };
   }

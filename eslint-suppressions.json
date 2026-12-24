@@ -1,0 +1,25 @@
+{
+  "assets/js/main.js": {
+    "house/no-comments": {
+      "count": 28
+    }
+  },
+  "assets/js/modal.js": {
+    "house/no-comments": {
+      "count": 7
+    }
+  },
+  "assets/js/share.js": {
+    "house/no-comments": {
+      "count": 13
+    },
+    "no-unused-vars": {
+      "count": 4
+    }
+  },
+  "tests/newsletter-form.spec.js": {
+    "house/no-comments": {
+      "count": 6
+    }
+  }
+}

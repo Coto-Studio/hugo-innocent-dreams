@@ -1,0 +1,12 @@
+[lint]
+plugins = ["./lint/no-comments.js"]
+ignorePatterns = ["/themes/"]
+
+[lint.rules]
+"house/no-comments" = "error"
+"no-unused-vars" = "error"
+
+[lint.globals]
+breakpoints = "readonly"
+browser = "readonly"
+jQuery = "readonly"

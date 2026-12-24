@@ -1,5 +1,10 @@
 {
   "name": "hugo-innocent-dreams",
   "type": "module",
-  "private": true
+  "private": true,
+  "scripts": {
+    "lint": "bun lint --no-script",
+    "test": "bun test",
+    "check": "bun run lint && bun run test"
+  }
 }

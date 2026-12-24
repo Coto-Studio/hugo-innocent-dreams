@@ -163,7 +163,7 @@ Breakpoint usage: `@include breakpoints.breakpoint("<=medium")`
 ## Hugo Modules
 The project uses Hugo modules:
 - `github.com/Coto-Studio/botpoison-js` - Spam protection for the forms
-- Versions are locked in `go.mod`. Update one with `hugo mod get <path>@<version>`
+- Run `hugo mod get` to update modules to their latest versions. The deploy build does this too
 
 ## Important Files
 

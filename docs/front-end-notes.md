@@ -62,6 +62,6 @@ With reduced motion, the picture still fades in and out with scrolling, but noth
 
 ## Settings
 
-- **Add-on versions are locked** in `go.mod`. The `Dockerfile` must not run `hugo mod get` without a version, because that installs the newest release of every add-on, untested.
+- **Every deploy gets the newest add-ons.** `hugo mod get` in the `Dockerfile` installs the latest release of each one, so that security fixes arrive without a commit. The tests use the versions in `go.mod`, so run `hugo mod get` before `bun run check` to test what will be deployed.
 - **File names include a fingerprint** for the CSS, the scripts and the strokes file. The web server sends no cache headers, so without it a browser could keep an old script and use it with a new strokes file.
 - **`shareURL`** in `config/_default/params.toml` is the address used in share links. Without it, they use the site's `baseURL`.

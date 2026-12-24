@@ -9,7 +9,6 @@
 {{ $js := slice $jQuery $scrollex $browser $breakpoints $util $modal $share $main | resources.Concat "assets/js/bundle.js" | fingerprint }}
 
 <script type="application/javascript" src='{{ $js.RelPermalink }}' defer></script>
-<script type="application/javascript" src='/js/lightbox.min.js' defer></script>
 {{ if .IsHome }}
 {{ $dream := resources.Get "js/dream/index.js" | js.Build (dict "targetPath" "assets/js/dream.js" "minify" true "loaders" (dict ".glsl" "text")) | fingerprint }}
 <script src="{{ $dream.RelPermalink }}" defer></script>

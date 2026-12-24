@@ -22,6 +22,10 @@
   other = "Theme Author: [HTML5 UP](https://html5up.net/massively)"
 [COPYRIGHT_MESSAGE_2]
   other = "Site Design: [Coto.Studio](https://coto.studio) 🇸🇻"
+[IMAGE_CLOSE]
+  other = "Close picture"
+[IMAGE_ENLARGE]
+  other = "Enlarge picture"
 [INTRO_CONTINUE]
   other = "Continue"
 [INTRO_SKIP]

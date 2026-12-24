@@ -164,6 +164,10 @@
 					visibleClass: 'is-navPanel-visible'
 				});
 
+			$navPanel.on('click', '.subscribe-trigger, .share-trigger', function() {
+				$navPanel._hide();
+			});
+
 			// Get inner.
 				$navPanelInner = $navPanel.children('nav');
 

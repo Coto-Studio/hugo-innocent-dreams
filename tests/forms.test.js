@@ -82,7 +82,7 @@ describe("newsletter form", () => {
     await sendFromModal();
   });
 
-  test.failing("sends on the first tap when the modal was opened from the phone menu", async () => {
+  test("sends on the first tap when the modal was opened from the phone menu", async () => {
     visit = await browserSite.open("/", { viewport: PHONE });
     await openFromMenu(visit.page, "subscribe");
     await sendFromModal();

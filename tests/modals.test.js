@@ -36,6 +36,12 @@ describe.each([
   });
 });
 
+test.each(["subscribe", "share"])("opening the %s modal closes the phone menu", async (name) => {
+  visit = await browserSite.open("/", { viewport: PHONE });
+  await openFromMenu(visit.page, name);
+  expect(await visit.page.locator("body.is-navPanel-visible").count()).toBe(0);
+});
+
 test("share modal copies the share link", async () => {
   visit = await browserSite.open("/", { viewport: PHONE });
   await openFromMenu(visit.page, "share");

@@ -4,7 +4,10 @@
   "private": true,
   "scripts": {
     "lint": "bun lint --no-script",
-    "test": "bun test",
+    "test": "bun test --parallel",
     "check": "bun run lint && bun run test"
+  },
+  "devDependencies": {
+    "playwright-core": "1.58.2"
   }
 }

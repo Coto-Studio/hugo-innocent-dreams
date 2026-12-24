@@ -52,9 +52,13 @@ Run the gate before every commit:
 bun run check
 ```
 
-It lints the JavaScript, then builds the `main` and `dev` sites into a temporary folder and fails on a build error, a new Hugo warning, or a broken internal link, asset or anchor. It needs Bun 1.5+, Hugo, Go (for Hugo modules), Dart Sass and the theme submodule (`git submodule update --init`).
+It lints the JavaScript, then tests the site built with the `main` and `dev` settings:
+- `tests/site.test.js` fails on a build error, a new Hugo warning, or a broken internal link, asset or anchor.
+- `tests/forms.test.js` and `tests/modals.test.js` use the forms and modals in headless Chrome. `tests/browser-site.js` fakes submit-form.com and Botpoison and blocks every other outside request, so nothing real is sent. Never test the forms against the real services.
 
-Known violations are recorded in `eslint-suppressions.json` and `tests/site-baseline.json`. Fix new findings instead of adding them there. When you fix a recorded one, remove its entry.
+A fresh clone needs `git submodule update --init` and `bun install` first. The gate also needs Bun 1.5+, Hugo, Go (for Hugo modules), Dart Sass and Google Chrome.
+
+Known violations are recorded in `eslint-suppressions.json` and `tests/site-baseline.json`, and known bugs as `test.failing`. Fix new findings instead of recording them. When you fix a recorded one, remove its entry or its `.failing`.
 
 ## Architecture
 

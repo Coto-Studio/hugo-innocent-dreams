@@ -16,10 +16,5 @@
     "no-unused-vars": {
       "count": 4
     }
-  },
-  "tests/newsletter-form.spec.js": {
-    "house/no-comments": {
-      "count": 6
-    }
   }
 }

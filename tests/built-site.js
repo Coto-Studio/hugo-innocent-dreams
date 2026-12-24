@@ -50,7 +50,7 @@ async function readPages(root) {
   return pages;
 }
 
-function publishedFile(root, pathname) {
+export function publishedFile(root, pathname) {
   const path = decodeURIComponent(pathname).slice(1);
   const candidates = [path, join(path, "index.html")];
   return candidates.find((file) => existsSync(join(root, file)) && statSync(join(root, file)).isFile());

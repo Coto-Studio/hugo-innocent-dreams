@@ -5,8 +5,8 @@ Why some of the front-end code is the way it is. The code has no comments, so qu
 ## Styles
 
 - **Colors are defined twice** in `assets/scss/libs/_vars.scss`: as CSS custom properties and in the Sass `$palette` map that `palette()` reads. Change both.
-- **`_vendor.scss` is still used.** `assets/scss/noscript.scss` calls its `vendor()` mixin, and the build fails without the file. Everything else uses unprefixed CSS.
-- **Homepage background** (`assets/scss/layout/_wrapper.scss`): up to the `large` breakpoint, inset shadows fade all four edges. Above it, a mask fades the sides, because a pseudo-element left visible edges. The bottom shadow is smaller there, so the people in the image stay visible in short windows. The slow pulse animates opacity, not the mask position.
+- **`_vendor.scss` is still used.** `assets/scss/libs/_fixed-grid.scss` calls its `vendor()` mixin, and the build fails without the file. Everything else uses unprefixed CSS.
+- **Page background** (`assets/scss/layout/_wrapper.scss`), on every page except the homepage: up to the `large` breakpoint, inset shadows fade all four edges. Above it, a mask fades the sides, because a pseudo-element left visible edges. The bottom shadow is smaller there, so the people in the image stay visible in short windows. The slow pulse animates opacity, not the mask position.
 - **Declarations go before nested rules.** The Dart Sass in the deploy image is older than a current local one, and warns when a declaration follows a nested rule.
 - **Bluesky icon** (`assets/scss/components/_share-modal.scss`): FontAwesome 4 has no Bluesky icon, so the letter B in the heading font stands in for it. It needs `!important` to override `.icon`.
 - **Star rating** (`assets/scss/components/_stars.scss`): the styling needs a radio input before the first star, selected by default, even when "no rating" isn't an option. `.rating-group` is `inline-flex` so that whitespace in the HTML doesn't add gaps.
@@ -16,11 +16,43 @@ Why some of the front-end code is the way it is. The code has no comments, so qu
 ## Scripts
 
 - **Phone menu** (`assets/js/main.js`): while the menu is open, the theme cancels the next tap outside it. Anything in the menu that opens a modal has to close the menu first.
-- **Homepage intro** (`assets/js/main.js`): the script controls the opacity of the intro, menu and main content as the reader scrolls, so it turns off their CSS transitions.
-- **Parallax** (`assets/js/main.js`) is off on high-density screens, where it scrolls poorly, and on phones, Internet Explorer and Edge.
-- **Workarounds for retired browsers** (`assets/js/main.js`): the `ie-intro-fix` handler sets the intro height for Internet Explorer, and the `wp` check turns off menu transitions on Windows Phone. Neither does anything now, because the scripts use syntax those browsers can't read, so both can be removed.
+- **Parallax** (`assets/js/main.js`) is off on the homepage, which has the dream instead, on high-density screens, where it scrolls poorly, and on phones, Internet Explorer and Edge.
+- **Workarounds for retired browsers** (`assets/js/main.js`): the `wp` check turns off menu transitions on Windows Phone. It does nothing now, because the scripts use syntax that browser can't read, so it can be removed.
 - **Sharing** (`assets/js/share.js`): the Share buttons are connected before the script checks for the system share sheet, so a failure there can't stop the modal from opening. Closing the share sheet without sharing raises an error, which is ignored. When the clipboard API is missing or refused, copying falls back to `document.execCommand`.
+
+## The dream (homepage)
+
+The homepage opens with a picture painted in WebGL from about 91,000 brush strokes. The reader's scrolling moves it from the title, to the empty room, to the man with his ghost and shadow, to a swirl that closes in on his face. The code is in `assets/js/dream/`, the styles in `assets/scss/layout/_dream.scss` and the markup in `layouts/partials/header/intro.html`.
+
+### Timing
+
+- **Scene times are in screens scrolled**, in `SCENES` in `story.js`. `ENTRANCE` and `TOUR` are in seconds. The tour is what the arrow plays.
+- **`461svh` in `_dream.scss` goes with those times.** `#wrapper` overlaps the dream by one screen, so the page appears after 2.61 screens and arrives at 3.61. The close ends at 3.14. If a scene moves, check that the page still arrives on black.
+- **Everything uses `svh`**, so the picture doesn't jump when a phone's address bar hides.
+- **The page starts slowly and then speeds up.** The script sets `--late`, and the children of `#wrapper` are moved by it. The Menu button is left out, because `translate` on it would fight its fixed position. Moving `#wrapper` itself would do the same.
+- **The dream sits outside `#wrapper`**, whose `overflow: hidden` would stop it from staying in place while the reader scrolls.
+
+### When it stays still
+
+Without scripts, WebGL 2 or `DecompressionStream`, or when the strokes can't be loaded, the section is one screen tall and shows `bg1.webp` behind the title. The same happens when the browser would have to draw without a graphics chip. A small script in the markup adds `is-awake`, so the still picture doesn't flash first, and `stayStill()` removes it.
+
+With reduced motion, the picture still fades in and out with scrolling, but nothing drifts or swirls, and the arrow goes straight to the page.
+
+### Speed
+
+- A frame is drawn only when something changes.
+- The canvas has at most 2 pixels per CSS pixel and 6 million in all. After 8 frames in a row slower than 45 ms, it drops to three quarters of its resolution, and again until it is below half.
+- The paper grain is drawn once over the whole picture. Drawing it in every stroke cost more and looked the same. `GRAIN_LIFT` in `stroke.vert.glsl` makes up for the light it takes away.
+
+### The strokes file
+
+- **`assets/dream/strokes.bin` is already gzipped**, and the script unzips it, because the web server doesn't compress anything.
+- **Its layout**: four 32-bit counts (room, shadow, ghost, man), then 12 planes with one byte per stroke: x low and high, y low and high, angle, length, bend, radius, red minus green, green, blue minus green, and depth. Positions are half scene pixels, stored as the difference from the stroke before. `unpack()` in `painting.js` reads it.
+- **Order matters.** Later strokes cover earlier ones. The packer only swapped strokes that don't touch, so that neighbors in the file are close together and compress well.
+- **The colors of the window and the picture on the wall are in the room's strokes.** No layer goes over them.
+- **The tools that painted it aren't in the repository.** They are in `tmp/prototype/tools/` on Nelson's Mac, with the approved prototype and its earlier versions.
 
 ## Settings
 
+- **File names include a fingerprint** for the CSS, the scripts and the strokes file. The web server sends no cache headers, so without it a browser could keep an old script and use it with a new strokes file.
 - **`shareURL`** in `config/_default/params.toml` is the address used in share links. Without it, they use the site's `baseURL`.

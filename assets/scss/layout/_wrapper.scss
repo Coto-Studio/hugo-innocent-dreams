@@ -81,27 +81,4 @@
       }
     }
   }
-
-  &.fade-in {
-    &:before {
-      pointer-events: none;
-      transition: opacity 1s ease-in-out;
-      transition-delay: 0.75s;
-      background: #000000;
-      content: "";
-      display: block;
-      height: 100%;
-      left: 0;
-      opacity: 0;
-      position: fixed;
-      top: 0;
-      width: 100%;
-    }
-
-    body.is-preload & {
-      &:before {
-        opacity: 1;
-      }
-    }
-  }
 }

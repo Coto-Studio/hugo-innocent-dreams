@@ -1,4 +1,4 @@
-{{ $style := resources.Get "scss/main.scss" | resources.ExecuteAsTemplate "main.scss" . | toCSS (dict "targetPath" "assets/css/main.css" "enableSourceMap" true "transpiler" "dartsass") }}
+{{ $style := resources.Get "scss/main.scss" | resources.ExecuteAsTemplate "main.scss" . | toCSS (dict "targetPath" "assets/css/main.css" "enableSourceMap" true "transpiler" "dartsass") | fingerprint }}
 <link rel="stylesheet" href="{{ $style.RelPermalink }}">
 
 {{ $noscript := resources.Get "scss/noscript.scss" | resources.ExecuteAsTemplate "noscript.scss" . | toCSS (dict "targetPath" "assets/css/noscript.css" "enableSourceMap" false "transpiler" "dartsass") }}

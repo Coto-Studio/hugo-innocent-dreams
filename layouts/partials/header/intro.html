@@ -1,18 +1,24 @@
 {{ $data := index hugo.Data .Site.Language.Lang }}
+{{ $strokes := resources.Get "dream/strokes.bin" | fingerprint }}
 {{ with $data.intro }}
-<div id="intro">
-    <h1>
-        {{ range $i, $e := .title }}
-            {{ if $i }} <br/> {{ end }} {{ .line }}
-        {{ end }}
-    </h1>
-    <p>
-        {{ range $i, $e := .description }}
-            {{ if $i }} <br/> {{ end }} {{ .line | safeHTML }}
-        {{ end }}
-    </p>
-    <ul class="actions">
-        <li><a href="#header" class="button icon solo fa-arrow-down scrolly">{{ i18n "INTRO_CONTINUE" . }}</a></li>
-    </ul>
-</div>
+<section id="dream" aria-labelledby="dream-title">
+    <script>document.currentScript.parentElement.classList.add("is-awake")</script>
+    <a href="#wrapper" class="skip-link">{{ i18n "INTRO_SKIP" . }}</a>
+    <div class="stage">
+        <canvas data-strokes="{{ $strokes.RelPermalink }}" aria-hidden="true"></canvas>
+        <div class="words">
+            <h1 id="dream-title">
+                {{ range $i, $e := .title }}
+                    {{ if $i }} <br/> {{ end }} {{ .line }}
+                {{ end }}
+            </h1>
+            <p>
+                {{ range $i, $e := .description }}
+                    {{ if $i }} <br/> {{ end }} {{ .line | safeHTML }}
+                {{ end }}
+            </p>
+        </div>
+        <a href="#wrapper" class="arrow button icon solo fa-arrow-down">{{ i18n "INTRO_CONTINUE" . }}</a>
+    </div>
+</section>
 {{ end }}

@@ -164,7 +164,7 @@
 
 	@include breakpoint('<=medium') {
 		body.is-navPanel-visible {
-			#wrapper {
+			#wrapper, #dream {
 				opacity: 0.5;
 			}
 

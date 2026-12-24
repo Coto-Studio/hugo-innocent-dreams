@@ -24,6 +24,8 @@
   other = "Site Design: [Coto.Studio](https://coto.studio) 🇸🇻"
 [INTRO_CONTINUE]
   other = "Continue"
+[INTRO_SKIP]
+  other = "Skip to the book"
 [NAV_CONTACT]
   other = "Newsletter Signup"
 [PAGINATION_NEXT]

@@ -14,23 +14,4 @@
 		background-position:	center,								center,														top center;
 		background-repeat:		repeat,								no-repeat,													no-repeat;
 		background-attachment:	fixed,								fixed,														fixed;
-
-		&.fade-in {
-			&:before {
-				display: none;
-			}
-		}
-	}
-
-	#intro {
-		body.is-preload & {
-			opacity: 1;
-
-			&:not(.hidden) {
-				& + #header + #nav {
-					@include vendor('transform', 'none');
-					opacity: 1;
-				}
-			}
-		}
 	}

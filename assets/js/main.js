@@ -2,17 +2,15 @@
 	Massively by HTML5 UP
 	html5up.net | @ajlkn
 	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
-
-	Modified: Scroll-based intro fade (replaces binary scrollex toggle)
 */
 
 (function ($) {
 	var $window = $(window),
 		$body = $('body'),
 		$wrapper = $('#wrapper'),
+		$dream = $('#dream'),
 		$header = $('#header'),
 		$nav = $('#nav'),
-		$main = $('#main'),
 		$navPanelToggle,
 		$navPanel,
 		$navPanelInner;
@@ -103,9 +101,7 @@
 		}, 100);
 	});
 
-	$('.scrolly').scrolly();
-
-	$wrapper._parallax(0.925);
+	if (!$dream.length) $wrapper._parallax(0.925);
 
 	// **********************
 	// Phone menu
@@ -113,8 +109,8 @@
 
 	$navPanelToggle = $('<a href="#navPanel" id="navPanelToggle">Menu</a>').appendTo($wrapper);
 
-	$header.scrollex({
-		bottom: '5vh',
+	($dream.length ? $dream : $header).scrollex({
+		bottom: $dream.length ? '100vh' : '5vh',
 		enter: function () {
 			$navPanelToggle.removeClass('alt');
 		},
@@ -163,52 +159,4 @@
 	});
 
 	if (browser.os == 'wp' && browser.osVersion < 10) $navPanel.css('transition', 'none');
-
-	// **********************
-	// Intro fade
-	// **********************
-
-	var INTRO_FADE_PORTION = 0.3;
-	var $intro = $('#intro');
-
-	if ($intro.length > 0) {
-		if (browser.name == 'ie') {
-			$window
-				.on('resize.ie-intro-fix', function () {
-					var h = $intro.height();
-
-					if (h > $window.height()) $intro.css('height', 'auto');
-					else $intro.css('height', h);
-				})
-				.trigger('resize.ie-intro-fix');
-		}
-
-		var introHeight = $intro.outerHeight();
-
-		function updateScrollFade() {
-			var scrollTop = $window.scrollTop();
-			var fadeEnd = introHeight * INTRO_FADE_PORTION;
-			var progress = Math.min(scrollTop / fadeEnd, 1);
-
-			$intro.css('opacity', 1 - progress);
-			$nav.css('opacity', progress);
-			$main.css('opacity', progress);
-
-			if (progress >= 1) {
-				$intro.addClass('hidden');
-			} else {
-				$intro.removeClass('hidden');
-			}
-		}
-
-		$intro.css({ transition: 'none', transform: 'none' });
-		$nav.css({ opacity: 0, transition: 'none', transform: 'none' });
-		$main.css('opacity', 0);
-		$window.on('scroll.intro-fade', updateScrollFade);
-		$window.on('resize.intro-fade', function () {
-			introHeight = $intro.outerHeight();
-			updateScrollFade();
-		});
-		updateScrollFade();
-	}
 })(jQuery);

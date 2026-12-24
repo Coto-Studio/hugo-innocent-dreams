@@ -54,6 +54,7 @@ bun run check
 
 It lints the JavaScript, then tests the site built with the `main` and `dev` settings:
 - `tests/site.test.js` fails on a build error, a new Hugo warning, a broken internal link, asset or anchor, or an ID used twice on a page.
+- `tests/dream*.test.js` check the homepage's WebGL picture and its fallbacks. The browser tests draw in software, so they take a few seconds each.
 - `tests/forms.test.js` and `tests/modals.test.js` use the forms and modals in headless Chrome. `tests/browser-site.js` fakes submit-form.com and Botpoison and blocks every other outside request, so nothing real is sent. Never test the forms against the real services.
 
 A fresh clone needs `git submodule update --init` and `bun install` first. The gate also needs Bun 1.5+, Hugo, Go (for Hugo modules), Dart Sass and Google Chrome.
@@ -91,6 +92,9 @@ fields:
     labelText: Label
     # ... other field-specific properties
 ```
+
+### Homepage Dream
+The homepage opens with a scroll-driven WebGL picture: `assets/js/dream/`, `assets/scss/layout/_dream.scss`, `layouts/partials/header/intro.html` and `assets/dream/strokes.bin`. Read "The dream" in `docs/front-end-notes.md` before changing any of them, because the CSS height, the scene times and the file format depend on each other.
 
 ### Custom Components
 Reusable partials in `layouts/partials/components/`:
@@ -141,12 +145,12 @@ assets/scss/
 │   ├── _functions.scss # Sass helper functions
 │   ├── _mixins.scss    # Reusable mixins
 │   ├── _breakpoints.scss # Responsive breakpoint system
-│   └── _vendor.scss    # Only for noscript.scss; use unprefixed CSS elsewhere
+│   └── _vendor.scss    # Only for _fixed-grid.scss; use unprefixed CSS elsewhere
 ├── base/               # Foundation styles
 │   ├── _typography.scss # Font sizes, headings, text styles
 │   └── _page.scss      # Base page styles
 ├── components/         # UI components (button, form, image, etc.)
-└── layout/             # Page structure (header, footer, nav, intro)
+└── layout/             # Page structure (header, footer, nav, dream)
 ```
 
 Key design tokens in `_vars.scss`:

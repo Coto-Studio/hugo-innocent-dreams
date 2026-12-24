@@ -1,0 +1,222 @@
+:root {
+  --wipe: 0%;
+  --fade: #000;
+  font-size: clamp(17.333px, 1.3vw, 18.667px);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #000;
+  color: #fff;
+  overflow: hidden;
+}
+
+#stage {
+  position: relative;
+  max-width: 1600px;
+  height: 100svh;
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+#picture,
+#drawing,
+#original,
+#shade {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+#original {
+  background: url("../../../static/images/bg1.webp") no-repeat;
+  clip-path: inset(0 calc(100% - var(--wipe)) 0 0);
+}
+
+#shade {
+  background: rgb(0 0 0 / 0.25);
+  box-shadow:
+    inset 0 180px 120px -80px var(--fade),
+    inset 0 -200px 140px -40px var(--fade),
+    inset 80px 0 60px -40px var(--fade),
+    inset -80px 0 60px -40px var(--fade);
+}
+
+#intro {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100%;
+  padding: 8rem 4rem 6rem;
+  text-align: center;
+  cursor: default;
+}
+
+h1,
+#intro p {
+  text-shadow: 2px 2px 2px #000;
+}
+
+h1 {
+  margin: 0 0 2rem;
+  font: 900 clamp(2.25rem, 5vw + 0.5rem, 3.5rem) / 1.1 "Libre Caslon Display", serif;
+  letter-spacing: 0.075em;
+  text-transform: uppercase;
+}
+
+#intro p {
+  margin: -0.25rem 0 2rem;
+  font: italic 400 clamp(1.25rem, 2vw + 0.75rem, 1.75rem) / 1.2 "Libre Caslon Text", Georgia, serif;
+}
+
+.arrow {
+  display: grid;
+  place-items: center;
+  width: 4rem;
+  height: 4rem;
+  margin-bottom: 2.6rem;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 2px #fff;
+}
+
+.arrow svg {
+  width: 1.4rem;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 4;
+}
+
+[data-view="full"] #intro,
+[data-view="full"] #shade {
+  display: none;
+}
+
+[data-view="full"] #stage {
+  max-width: none;
+}
+
+#review {
+  position: fixed;
+  z-index: 2;
+  inset: auto 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2.5rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0.7rem 1rem;
+  background: #000;
+  color: #d8d2c4;
+  font: 0.8rem/1.4 system-ui, sans-serif;
+}
+
+#review fieldset {
+  display: flex;
+  gap: 1.2rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+#review legend {
+  position: absolute;
+  clip-path: inset(50%);
+}
+
+#review label {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+}
+
+#review input {
+  accent-color: #c9b48a;
+}
+
+#review input[type="range"] {
+  width: min(20rem, 36vw);
+}
+
+@media (min-width: 1281px) {
+  [data-view="header"] #picture {
+    mask-image: linear-gradient(to right, transparent, #000 28%, #000 72%, transparent);
+  }
+
+  #shade {
+    box-shadow:
+      inset 0 180px 120px -80px var(--fade),
+      inset 0 -120px 100px -30px var(--fade);
+  }
+}
+
+@media (max-width: 1280px) {
+  #intro {
+    min-height: 92%;
+    padding: 5rem 4rem;
+  }
+
+  h1 {
+    font-size: clamp(2.25rem, 5vw + 0.5rem, 3.25rem);
+  }
+
+  #intro p {
+    font-size: clamp(1.25rem, 2vw + 0.75rem, 1.625rem);
+  }
+}
+
+@media (max-width: 980px) {
+  #intro {
+    min-height: 90%;
+    padding: 4rem 4rem 2rem;
+  }
+
+  h1 {
+    margin-bottom: 1rem;
+  }
+
+  #intro p br {
+    display: none;
+  }
+}
+
+@media (max-width: 736px) {
+  #intro {
+    min-height: 80%;
+    padding: 3rem 2rem 1rem;
+  }
+
+  #intro p {
+    text-wrap: balance;
+  }
+
+  .arrow {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  .arrow svg {
+    width: 1rem;
+  }
+}
+
+#picture::after {
+  position: absolute;
+  inset: 0 auto 0 var(--wipe);
+  width: 1px;
+  background: #ffd98a;
+  content: "";
+}
+
+:root:not([style*="--wipe"]) #picture::after,
+:root[style*="--wipe: 0%"] #picture::after,
+:root[style*="--wipe: 100%"] #picture::after {
+  display: none;
+}

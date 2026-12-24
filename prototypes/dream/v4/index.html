@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dream banner prototype</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main id="stage">
+      <div id="picture" aria-hidden="true">
+        <canvas id="drawing"></canvas>
+        <div id="shade"></div>
+      </div>
+      <div id="intro">
+        <h1>Waking From<br />Innocent Dreams</h1>
+        <p>
+          A novel about a boy who survived and a ghost who remembers,<br />
+          written by one of El&nbsp;Salvador's Disappeared&nbsp;Children.
+        </p>
+        <span class="arrow">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M5 12.5l7 7 7-7" /></svg>
+        </span>
+      </div>
+    </main>
+
+    <form id="review" aria-label="Review controls">
+      <fieldset>
+        <legend>Show</legend>
+        <label><input type="checkbox" name="title" checked /> Title</label>
+        <label><input type="checkbox" name="room" checked /> Room</label>
+        <label><input type="checkbox" name="man" checked /> Man and shadow</label>
+        <label><input type="checkbox" name="ghost" checked /> Ghost</label>
+      </fieldset>
+      <label class="fade">Dream <input type="range" name="fade" min="0" max="100" value="0" aria-label="Fade from dream to memory" /> Memory</label>
+    </form>
+
+    <script src="strokes.js"></script>
+    <script src="dream.js"></script>
+  </body>
+</html>

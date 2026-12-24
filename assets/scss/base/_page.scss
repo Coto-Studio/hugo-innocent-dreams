@@ -5,16 +5,12 @@
 ///
 @use '../libs' as *;
 
-/* Basic */
-
-// Ensures page width is always >=320px.
 @include breakpoint('<=xsmall') {
 	html, body {
 		min-width: 320px;
 	}
 }
 
-// Set box model to border-box.
 html {
 	box-sizing: border-box;
 }
@@ -23,7 +19,6 @@ html {
 	box-sizing: inherit;
 }
 
-// Respect user preference for reduced motion (accessibility)
 @media (prefers-reduced-motion: reduce) {
 	*,
 	*::before,
@@ -38,7 +33,6 @@ html {
 body {
 	background-color: #000000;
 
-	// Stops initial animations until page loads.
 	&.is-preload {
 		*, *:before, *:after {
 			animation: none !important;

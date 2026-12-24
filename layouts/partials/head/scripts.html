@@ -9,7 +9,6 @@
 {{ $main := resources.Get "js/main.js" }}
 {{ $js := slice $jQuery $scrollex $scrolly $browser $breakpoints $util $modal $share $main | resources.Concat "assets/js/bundle.js" }}
 
-<!-- Scripts -->
 <script type="application/javascript" src='{{ $js.RelPermalink }}' defer></script>
 <script type="application/javascript" src='/js/lightbox.min.js' defer></script>
 {{ partial "botpoison/script.html" (dict "variant" "ajax") }}

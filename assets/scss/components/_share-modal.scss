@@ -2,7 +2,6 @@
 @use '../libs' as *;
 @use 'modal';
 
-// Social brand colors
 $social-colors: (
   facebook: #1877f2,
   linkedin: #0a66c2,
@@ -16,18 +15,15 @@ $social-colors: (
   @return map.get($social-colors, $name);
 }
 
-// Share trigger link styling
 .share-trigger {
   cursor: pointer;
 }
 
-// Share modal - extends base modal
 .share-modal {
   @extend %modal-base;
   max-width: 32rem;
 }
 
-// Share links grid
 .share-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -68,7 +64,6 @@ $social-colors: (
     }
   }
 
-  // Bluesky text icon styling
   .share-icon-text {
     font-family: font(family-heading);
     font-weight: font(weight-heading);
@@ -81,7 +76,6 @@ $social-colors: (
     font-family: font(family-heading);
   }
 
-  // Platform-specific hover colors
   &.share-facebook:hover {
     background-color: social-color(facebook);
     color: #fff;
@@ -113,7 +107,6 @@ $social-colors: (
   }
 }
 
-// Copy URL section
 .copy-url-section {
   display: flex;
   gap: 0.5rem;
@@ -162,14 +155,11 @@ $social-colors: (
   }
 }
 
-// Footer share icons
 .icons.share-icons {
-  // Add vertical spacing between icon rows
   li {
     margin-bottom: 0.5rem;
   }
 
-  // Bluesky custom icon (needs high specificity to override .icon)
   .icon.bluesky-icon::before {
     content: 'B' !important;
     font-family: font(family-heading) !important;
@@ -178,7 +168,6 @@ $social-colors: (
   }
 }
 
-// Footer copy link feedback
 .copy-url-footer.copied {
   color: social-color(success) !important;
   border-color: social-color(success) !important;

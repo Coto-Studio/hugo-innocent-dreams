@@ -1,6 +1,5 @@
 @use '../libs' as *;
 
-// Base modal styles - extend this in specific modal components
 %modal-base {
   position: fixed;
   top: 50%;

@@ -7,10 +7,7 @@
 /// Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
 ///
 
-/* Main */
-
 	#main {
-		// Background transparency
 		background: color.adjust(palette(bg), $alpha: -0.065);
 
 		position: relative;
@@ -39,7 +36,6 @@
 			margin-right: auto;
 			padding: 6rem clamp(2rem, 5vw, 8rem) 4rem;
 
-			// Add breathing room to text content
 			p, ul, ol, blockquote {
 				max-width: 60ch;
 			}
@@ -80,7 +76,6 @@
 		}
 
 		> .posts {
-			// CSS Grid layout (replaces fixed-grid mixin)
 			display: grid;
 			grid-template-columns: repeat(2, 1fr);
 			gap: (size(padding) * 4);
@@ -100,12 +95,10 @@
 					margin-bottom: 0;
 				}
 
-				// First column: no left border
 				&:nth-child(2n - 1) {
 					border-left-width: 0;
 				}
 
-				// First row: no top border
 				&:nth-child(-n + 2) {
 					border-top-width: 0;
 				}
@@ -126,7 +119,6 @@
 				gap: (size(padding) * 2);
 
 				> article {
-					// Reset 2-column border rules
 					&:nth-child(2n - 1) {
 						border-left-width: 0;
 					}
@@ -135,7 +127,6 @@
 						border-top-width: 2px;
 					}
 
-					// Single column: only first has no top border
 					&:first-child {
 						border-top-width: 0;
 					}

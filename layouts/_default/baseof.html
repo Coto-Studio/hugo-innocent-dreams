@@ -14,13 +14,11 @@
 		{{ template "_internal/opengraph.html" . }}
 	</head>
 	<body lang='{{ .Site.Language.Lang | default "en-us" }}' class="is-preload">
-		<!-- Wrapper -->
 		<div id="wrapper"{{ if .IsHome }} class="fade-in"{{ end }}>
 			{{ block "intro" . }}{{ end }}
 			{{ partial "header/site-header" . }}
 			{{ partial "header/site-nav" . }}
 
-			<!-- Main -->
 			<div id="main">
 				{{ block "main" .}}{{ end }}
 			</div>

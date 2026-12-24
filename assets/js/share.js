@@ -1,4 +1,3 @@
-// Share functionality - modal first, with optional native share button
 (function () {
   const shareModal = document.getElementById("share-modal");
   const shareTriggers = document.querySelectorAll(".share-trigger");
@@ -8,7 +7,6 @@
 
   if (!shareModal || shareTriggers.length === 0) return;
 
-  // Share data for Web Share API
   const shareData = {
     title: document.title,
     text: document
@@ -17,16 +15,14 @@
     url: window.location.origin,
   };
 
-  // Check if Web Share API is available and can share this data
   function canUseWebShare() {
     try {
       return navigator.share && navigator.canShare && navigator.canShare(shareData);
-    } catch (err) {
+    } catch {
       return false;
     }
   }
 
-  // Handle share trigger clicks - always show modal first (set up early to ensure it works)
   shareTriggers.forEach((trigger) => {
     trigger.addEventListener("click", (e) => {
       e.preventDefault();
@@ -34,7 +30,6 @@
     });
   });
 
-  // Close button
   const closeBtn = shareModal.querySelector(".close-modal-x");
   if (closeBtn) {
     closeBtn.addEventListener("click", () => {
@@ -42,37 +37,30 @@
     });
   }
 
-  // Close on backdrop click
   shareModal.addEventListener("click", (e) => {
     if (e.target === shareModal) {
       shareModal.close();
     }
   });
 
-  // Close on Escape key (native dialog behavior, but ensure it works)
   shareModal.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
       shareModal.close();
     }
   });
 
-  // Show/hide native share button based on API availability
   if (nativeShareBtn) {
     if (canUseWebShare()) {
       nativeShareBtn.style.display = "";
-      nativeShareBtn.addEventListener("click", async () => {
-        try {
-          await navigator.share(shareData);
-        } catch (err) {
-          // User cancelled - do nothing
-        }
+      const ignoreCancelledShare = () => {};
+      nativeShareBtn.addEventListener("click", () => {
+        navigator.share(shareData).catch(ignoreCancelledShare);
       });
     } else {
       nativeShareBtn.style.display = "none";
     }
   }
 
-  // Copy URL functionality (modal)
   if (copyUrlBtn && shareUrlInput) {
     copyUrlBtn.addEventListener("click", async () => {
       const copyText = copyUrlBtn.querySelector(".copy-text");
@@ -86,8 +74,7 @@
           copyText.textContent = "Copy Link";
           copyUrlBtn.classList.remove("copied");
         }, 2000);
-      } catch (err) {
-        // Fallback for older browsers
+      } catch {
         shareUrlInput.select();
         document.execCommand("copy");
         copyText.textContent = "Copied!";
@@ -99,7 +86,6 @@
     });
   }
 
-  // Footer copy URL functionality
   const footerCopyBtn = document.querySelector(".copy-url-footer");
   if (footerCopyBtn) {
     footerCopyBtn.addEventListener("click", async (e) => {
@@ -113,8 +99,7 @@
         setTimeout(() => {
           footerCopyBtn.classList.remove("copied");
         }, 2000);
-      } catch (err) {
-        // Fallback
+      } catch {
         const textarea = document.createElement("textarea");
         textarea.value = url;
         document.body.appendChild(textarea);

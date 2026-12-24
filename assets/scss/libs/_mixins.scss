@@ -2,9 +2,6 @@
 @use 'sass:math';
 @use 'functions' as *;
 
-/// Makes an element's :before pseudoelement a FontAwesome icon.
-/// @param {string} $content Optional content value to use.
-/// @param {string} $where Optional pseudoelement to target (before or after).
 @mixin icon($content: false, $where: before) {
 
 	text-decoration: none;
@@ -26,11 +23,6 @@
 
 }
 
-/// Applies padding to an element, taking the current element-margin value into account.
-/// @param {mixed} $tb Top/bottom padding.
-/// @param {mixed} $lr Left/right padding.
-/// @param {list} $pad Optional extra padding (in the following order top, right, bottom, left)
-/// @param {bool} $important If true, adds !important.
 @mixin padding($tb, $lr, $pad: (0,0,0,0), $important: null) {
 
 	@if $important {
@@ -47,9 +39,6 @@
 
 }
 
-/// Encodes a SVG data URL so IE doesn't choke (via codepen.io/jakob-e/pen/YXXBrp).
-/// @param {string} $svg SVG data URL.
-/// @return {string} Encoded SVG data URL.
 @function svg-url($svg) {
 
 	$svg: str-replace($svg, '"', '\'');
@@ -66,8 +55,6 @@
 
 }
 
-/// Standard heading typography pattern used across components.
-/// @param {string} $size Optional font-size override.
 @mixin heading-typography($size: null) {
 	font-family: font(family-heading);
 	font-weight: font(weight-heading);

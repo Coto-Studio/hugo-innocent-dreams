@@ -3,11 +3,8 @@
 // =============================================================================
 // CSS Custom Properties (Design Tokens)
 // =============================================================================
-// These CSS variables enable runtime theming and potential dark mode support.
-// The Sass $palette map below mirrors these for backward compatibility.
 
 :root {
-  // Default palette
   --color-wrapper-bg: #212931;
   --color-bg: #ffffff;
   --color-fg: #212931;
@@ -17,7 +14,6 @@
   --color-border-bg: #{rgba(#212931, 0.25)};
   --color-accent: #85a6de;
 
-  // Alt palette (footer sections)
   --color-alt-bg: #e7e7e7;
   --color-alt-fg: #293344;
   --color-alt-fg-bold: #293344;
@@ -26,7 +22,6 @@
   --color-alt-border-bg: #{rgba(#dcdcdc, 0.5)};
   --color-alt-accent: #85a6de;
 
-  // Invert palette (dark sections)
   --color-invert-bg: #1e252d;
   --color-invert-bg-alt: #1e252d;
   --color-invert-fg: #ffffff;
@@ -36,7 +31,6 @@
   --color-invert-border-bg: #{rgba(#ffffff, 0.075)};
   --color-invert-accent: #85a6de;
 
-  // Star rating colors
   --color-star-active: #ffa500;
   --color-star-inactive: #ddd;
 }
@@ -45,18 +39,15 @@
 // Sass Variables
 // =============================================================================
 
-// Misc.
 $misc: (
   z-index-base: 10000,
 );
 
-// Duration.
 $duration: (
   menu: 0.5s,
   transition: 0.2s,
 );
 
-// Size.
 $size: (
   element-height: 3rem,
   element-margin: 2rem,
@@ -64,7 +55,6 @@ $size: (
   wrapper: 64rem,
 );
 
-// Font.
 $font: (
   family: (
     "Libre Caslon Text",
@@ -85,7 +75,6 @@ $font: (
   weight-heading: 900,
 );
 
-// Palette (Sass map - mirrors CSS custom properties for backward compatibility)
 $palette: (
   wrapper-bg: #212931,
   bg: #ffffff,

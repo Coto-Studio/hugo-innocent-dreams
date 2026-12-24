@@ -5,7 +5,6 @@
 ///
 @use '../libs/breakpoints';
 @use '../libs/functions' as *;
-/* Type */
 
 html {
   font-size: 14pt;
@@ -30,7 +29,6 @@ textarea {
   font-family: font(family);
   font-weight: font(weight);
   font-size: 1.125rem;
-  // Line-height: Body Text
   line-height: 1.75;
 }
 
@@ -58,7 +56,6 @@ i {
 }
 
 p {
-  // text-align: justify;
   margin: 0 0 size(element-margin) 0;
 }
 

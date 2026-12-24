@@ -1,0 +1,154 @@
+@use '../libs' as *;
+@use '../base/typography' as *;
+@use '../components/button' as *;
+
+#dream {
+  @include color-typography(invert);
+  @include color-button(invert);
+  cursor: default;
+  text-align: center;
+
+  .stage {
+    position: sticky;
+    top: 0;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    height: 100svh;
+    padding: size(padding);
+    overflow: hidden;
+    background:
+      linear-gradient(transparent 60%, #000),
+      linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.35)),
+      url("../../images/bg1.webp") center / cover;
+    text-shadow: 2px 2px 2px black;
+  }
+
+  canvas {
+    display: none;
+  }
+
+  .words {
+    position: relative;
+  }
+
+  h1 {
+    margin-bottom: 1.75rem;
+    font-size: clamp(2.1rem, 5.5vw + 0.5rem, 5.25rem);
+    font-weight: 400;
+    line-height: 1.1;
+  }
+
+  p {
+    margin: 0;
+    font-size: clamp(1.05rem, 2vw + 0.6rem, 1.75rem);
+    font-style: italic;
+    font-weight: 400;
+    line-height: 1.3;
+    text-wrap: balance;
+
+    span {
+      display: block;
+    }
+  }
+
+  .arrow {
+    position: absolute;
+    bottom: 2.5rem;
+
+    &:focus-visible {
+      outline: 2px solid palette(invert, fg);
+      outline-offset: 4px;
+    }
+  }
+
+  @include breakpoint("<=small") {
+    p span {
+      display: inline;
+    }
+  }
+
+  @media (max-height: 480px) {
+    h1 {
+      margin-bottom: 1rem;
+      font-size: 2rem;
+    }
+
+    p {
+      font-size: 1.05rem;
+    }
+
+    .arrow {
+      bottom: 0.75rem;
+      scale: 0.75;
+    }
+  }
+
+  &.is-awake {
+    height: 461svh;
+
+    .stage {
+      background: none;
+      text-shadow: none;
+
+      &::before {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        background:
+          linear-gradient(#000, transparent 6rem),
+          linear-gradient(transparent calc(var(--floor, 100%) - 7rem), #000 var(--floor, 100%));
+        content: "";
+      }
+    }
+
+    canvas {
+      position: absolute;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .words,
+    .arrow {
+      z-index: 2;
+      opacity: 0;
+    }
+
+    + #wrapper {
+      margin-top: -100svh;
+
+      > :not(#navPanelToggle) {
+        translate: 0 calc(var(--late, 0) * 100svh);
+      }
+    }
+  }
+
+  + #wrapper {
+    outline: none;
+
+    #header {
+      display: none;
+    }
+
+    #nav {
+      background: rgb(38 38 38 / 0.86);
+    }
+  }
+}
+
+.skip-link {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  z-index: 3;
+  padding: 0.5rem 1rem;
+  background: palette(bg);
+  color: palette(fg-bold) !important;
+  translate: 0 -5rem;
+
+  &:focus {
+    translate: 0 0;
+  }
+}

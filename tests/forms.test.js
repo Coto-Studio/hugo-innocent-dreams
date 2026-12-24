@@ -32,6 +32,13 @@ const message = (form, text, options) =>
   form.locator(".message.visible", { hasText: text }).waitFor(options);
 
 describe("newsletter form", () => {
+  test("puts the cursor in the field when its label is clicked", async () => {
+    visit = await browserSite.open("/");
+    const form = visit.page.locator("#subscribe form");
+    await form.locator("label", { hasText: "Name" }).click();
+    expect(await form.locator("[name=name]").evaluate((input) => input === document.activeElement)).toBe(true);
+  });
+
   test("does not send when the required fields are empty", async () => {
     visit = await browserSite.open("/");
     const form = visit.page.locator("#subscribe form");

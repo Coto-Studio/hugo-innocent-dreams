@@ -1,4 +1,3 @@
-## Config for extra markdown features
 [goldmark]
   [goldmark.extensions]
     definitionList = true

@@ -6,8 +6,6 @@
 /// Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
 ///
 
-/* Wrapper */
-
 #wrapper {
   transition: opacity duration(menu) ease;
   position: relative;
@@ -31,12 +29,8 @@
     background-attachment: scroll, scroll, scroll;
     z-index: -1;
 
-    // Memory fade effect - the image dissolves at edges like a fading memory
-    // Fades to black - memories slipping into the void
     $fade-color: #000000;
 
-    // Vignette effect via box-shadow - top, bottom, and subtle sides
-    // Mobile/tablet: top + bottom + gentle side fades
     box-shadow:
       inset 0 180px 120px -80px $fade-color,
       inset 0 -200px 140px -40px $fade-color,
@@ -58,17 +52,11 @@
       margin: 0 auto;
     }
 
-    // Desktop: enhanced side fades via mask-image
-    // Creates seamless memory-fade effect without pseudo-element edge artifacts
     @include breakpoint('>large') {
-      // Remove side shadows on desktop (mask handles it), keep top + bottom
-      // Bottom fade reduced vs mobile to keep subjects visible on short viewports
       box-shadow:
         inset 0 180px 120px -80px $fade-color,
         inset 0 -120px 100px -30px $fade-color;
 
-      // Use mask-image for seamless edge fading
-      // Fade pushes toward center for a memory-dissolving effect
       mask-image:
         linear-gradient(
           to right,
@@ -80,7 +68,6 @@
       mask-size: 100% 100%;
       mask-repeat: no-repeat;
 
-      // Subtle breathing via opacity (not mask position) - barely perceptible
       animation: memory-fade 7s ease-in-out infinite;
 
       @keyframes memory-fade {
@@ -91,29 +78,6 @@
         50% {
           opacity: 0.92;
         }
-      }
-    }
-  }
-
-  &.fade-in {
-    &:before {
-      pointer-events: none;
-      transition: opacity 1s ease-in-out;
-      transition-delay: 0.75s;
-      background: #000000;
-      content: "";
-      display: block;
-      height: 100%;
-      left: 0;
-      opacity: 0;
-      position: fixed;
-      top: 0;
-      width: 100%;
-    }
-
-    body.is-preload & {
-      &:before {
-        opacity: 1;
       }
     }
   }

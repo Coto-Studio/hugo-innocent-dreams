@@ -1,34 +1,19 @@
-## Custom share URL (used for social sharing links)
-## Falls back to site BaseURL if not set
 shareURL = "https://wfid.link/"
 
-## Open Graph Data
 title = "Waking From Innocent Dreams"
 keywords = "Novel, Manuscript, Literary Fiction, Magical Realism, Author, El Salvador, Nelson/Roberto"
 description = "A novel about a boy who survived and the ghost who remembers, written by one of El Salvador's Disappeared Children."
 images = ['images/wfid_og.png']
 copyright = "[Nelson/Roberto](https://nelsonroberto.com)"
 
-## Learn More Link for email sign up forms
 learnMoreLink = "spread-the-word#sign-up-for-my-email-list"
 
-## BotPoison public key for form spam protection
 botpoisonPublicKey = "pk_dd2eb71b-ac8a-4772-b8d0-02eed0d0f626"
 
-## Set below parameter to define a favicon
-# favicon = "favicon.ico"
-
-## Set to change date format
-# dateFormat = "2.1.2006"
-
-## Set theme-color for mobile devices
 [[themeColor]]
   content = "#000000"
 
-# Below parameters can be set to override default post settings
 [posts]
  folderName = "features"
  pageSize = "14"
  featuredPost = true
-#     paginationPages = 2
-#     showFirstLast = false

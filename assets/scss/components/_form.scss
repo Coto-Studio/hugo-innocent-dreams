@@ -6,7 +6,6 @@
 /// Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
 ///
 
-/* Form */
 .field--extra {
   position: absolute;
   left: -9999px;
@@ -101,7 +100,6 @@ label {
   line-height: 1.5;
   letter-spacing: 0.075em;
   font-size: 1.4rem;
-  // text-transform: uppercase;
   margin: 0 0 (size(element-margin) * 0.375) 0;
 
   @include breakpoint("<=medium") {

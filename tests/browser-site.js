@@ -9,6 +9,8 @@ const PUZZLE_ORIGIN = "https://api.botpoison.com";
 const ACTION_TIMEOUT = 10_000;
 const DESKTOP = { width: 1440, height: 900 };
 export const PHONE = { width: 375, height: 812 };
+const DRAWS = ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"];
+const NEVER_DRAWS = ["--disable-3d-apis"];
 
 export const BROWSER_START_TIMEOUT = 60_000;
 
@@ -28,19 +30,29 @@ export async function openFromMenu(page, name) {
   await page.locator(`#navPanel .${name}-trigger`).click();
 }
 
-export async function openBrowserSite() {
-  const site = await buildSite("main");
-  const browser = await chromium.launch({ channel: "chrome" });
+function acceptSoftwareDrawing() {
+  const { getContext } = HTMLCanvasElement.prototype;
+  HTMLCanvasElement.prototype.getContext = function (type, options) {
+    return getContext.call(this, type, { ...options, failIfMajorPerformanceCaveat: false });
+  };
+}
 
-  async function open(path, { formStatus = 200, viewport = DESKTOP } = {}) {
+export async function openBrowserSite({ draws = false } = {}) {
+  const site = await buildSite("main");
+  const browser = await chromium.launch({ channel: "chrome", args: draws ? DRAWS : NEVER_DRAWS });
+
+  async function open(path, { formStatus = 200, viewport = DESKTOP, missing, ...options } = {}) {
     const context = await browser.newContext({
       viewport,
+      ...options,
       permissions: ["clipboard-read", "clipboard-write"],
     });
+    if (draws) await context.addInitScript(acceptSoftwareDrawing);
     const submissions = [];
     await context.route("**/*", (route) => {
       const request = route.request();
       const { origin, pathname } = new URL(request.url());
+      if (missing && pathname.includes(missing)) return route.fulfill({ status: 404 });
       if (origin === SITE_ORIGIN) return serveFile(route, site.root, pathname);
       if (origin === PUZZLE_ORIGIN) return answer(route, 200, PUZZLE);
       if (origin !== FORM_ORIGIN) return route.abort();

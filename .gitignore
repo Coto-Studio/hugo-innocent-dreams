@@ -6,8 +6,6 @@ resources/
 /docker-stack-op.yaml
 node_modules/
 .env
-# Playwright CLI
 .playwright-cli/
 
-# Claude Code
 .claude/settings.local.json

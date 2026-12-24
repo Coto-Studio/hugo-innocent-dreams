@@ -1,4 +1,3 @@
-// Libs
 @use "libs/vars";
 @use "libs/functions";
 @use "libs/mixins";
@@ -7,13 +6,11 @@
 @use "libs/html-grid";
 @use "libs/fixed-grid";
 
-// Base.
 @use "base/reset";
 @use "base/page";
 @use "base/typography";
 @use "base/utilities";
 
-// Components.
 @use "components/row";
 @use "components/box";
 @use "components/button";
@@ -30,16 +27,14 @@
 @use "components/share-modal";
 @use "components/subscribe-modal";
 
-// Layout.
 @use "layout/wrapper";
-@use "layout/intro";
+@use "layout/dream";
 @use "layout/header";
 @use "layout/nav";
 @use "layout/main";
 @use "layout/footer";
 @use "layout/navPanel";
 
-// Imports
 @import "/css/font-awesome.min.css";
 @import url("https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap");
 

@@ -6,8 +6,6 @@
 /// Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
 ///
 
-/* Section/Article */
-
 section,
 article {
   &.special {
@@ -27,7 +25,6 @@ header {
   }
 
   > h1 + p {
-    // Description Font-size
     font-size: 1.45rem;
     margin-top: -0.5rem;
     line-height: 1.5;
@@ -103,7 +100,6 @@ header {
 
   @include breakpoint("<=xxsmall") {
     h1 {
-      // Description Font-size
       font-size: 0.6rem;
       margin-top: -0.5rem;
       line-height: 1.5;

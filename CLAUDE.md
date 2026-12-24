@@ -44,6 +44,18 @@ The project uses GitHub Actions for CI/CD:
 
 Docker stack deployment template (`docker-stack-op.yaml.tpl`) uses 1Password template syntax (`{{ op://... }}`). The rendered file `docker-stack-op.yaml` is git-ignored.
 
+## Verification
+
+Run the gate before every commit:
+
+```bash
+bun run check
+```
+
+It lints the JavaScript, then builds the `main` and `dev` sites into a temporary folder and fails on a build error, a new Hugo warning, or a broken internal link, asset or anchor. It needs Bun 1.5+, Hugo, Go (for Hugo modules), Dart Sass and the theme submodule (`git submodule update --init`).
+
+Known violations are recorded in `eslint-suppressions.json` and `tests/site-baseline.json`. Fix new findings instead of adding them there. When you fix a recorded one, remove its entry.
+
 ## Architecture
 
 ### Multi-Environment Configuration

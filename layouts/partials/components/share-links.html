@@ -6,7 +6,7 @@
 {{- $encodedTitle := $title | urlquery -}}
 {{- $encodedDescription := $description | urlquery -}}
 
-{{- $platforms := site.Data.sharePlatforms.platforms -}}
+{{- $platforms := hugo.Data.sharePlatforms.platforms -}}
 
 {{- if eq $variant "footer" -}}
 <ul class="icons alt share-icons">

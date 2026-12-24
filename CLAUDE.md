@@ -107,7 +107,7 @@ Available in `layouts/shortcodes/`:
 - `form-newsletter.html` - Simple newsletter form
 - `box.html`, `button.html`, `button-group.html` - UI components
 - `modal.html` - Modal dialog component
-- `gallery.html`, `image.html` - Image display components
+- `image.html` - Picture from `assets/` that enlarges when clicked
 
 ### Content Structure
 - `content/_index.md` - Homepage
@@ -162,8 +162,8 @@ Breakpoint usage: `@include breakpoints.breakpoint("<=medium")`
 
 ## Hugo Modules
 The project uses Hugo modules:
-- `github.com/lokesh/lightbox2` - Image lightbox functionality
-- Run `hugo mod get` to download/update modules
+- `github.com/Coto-Studio/botpoison-js` - Spam protection for the forms
+- Run `hugo mod get` to update modules to their latest versions. The deploy build does this too
 
 ## Important Files
 

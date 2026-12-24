@@ -20,6 +20,13 @@ Why some of the front-end code is the way it is. The code has no comments, so qu
 - **Workarounds for retired browsers** (`assets/js/main.js`): the `wp` check turns off menu transitions on Windows Phone. It does nothing now, because the scripts use syntax that browser can't read, so it can be removed.
 - **Sharing** (`assets/js/share.js`): the Share buttons are connected before the script checks for the system share sheet, so a failure there can't stop the modal from opening. Closing the share sheet without sharing raises an error, which is ignored. When the clipboard API is missing or refused, copying falls back to `document.execCommand`.
 
+## Pictures
+
+- **The `image` shortcode** makes small WebP copies for the page and a large one for the pop-up, from a picture in `assets/`. The large one is downloaded only when it is opened. The small copies are sized for `left` and `right` pictures, so a full-width one needs a new `sizes` value.
+- **Save pictures in sRGB before adding them.** Hugo drops the color profile when it resizes, so a wide-color photo from a phone comes out dull.
+- **The pop-up is a browser popover** and uses no script. `_enlarge.scss` hides it while it is closed, because `_reset.scss` overrides the browser's own rule for that. In browsers without popovers the picture just doesn't enlarge.
+- **The X doesn't take focus when the pop-up opens**, because Safari then draws a focus box around it after a tap.
+
 ## The dream (homepage)
 
 The homepage opens with a picture painted in WebGL from about 91,000 brush strokes. The reader's scrolling moves it from the title, to the empty room, to the man with his ghost and shadow, to a swirl that closes in on his face. The code is in `assets/js/dream/`, the styles in `assets/scss/layout/_dream.scss` and the markup in `layouts/partials/header/intro.html`.
@@ -55,5 +62,6 @@ With reduced motion, the picture still fades in and out with scrolling, but noth
 
 ## Settings
 
+- **Every deploy gets the newest add-ons.** `hugo mod get` in the `Dockerfile` installs the latest release of each one, so that security fixes arrive without a commit. The tests use the versions in `go.mod`, so run `hugo mod get` before `bun run check` to test what will be deployed.
 - **File names include a fingerprint** for the CSS, the scripts and the strokes file. The web server sends no cache headers, so without it a browser could keep an old script and use it with a new strokes file.
 - **`shareURL`** in `config/_default/params.toml` is the address used in share links. Without it, they use the site's `baseURL`.

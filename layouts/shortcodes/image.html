@@ -1,3 +1,25 @@
-<a href="{{ .Get "src" }}" data-lightbox="{{ .Get "name" }}" data-title="{{ .Get "title" }}">
-  <span class="image {{ .Get "class" }}"><img src="{{ .Get "src" }}" alt="{{ .Get "title" }}" /></span>
-</a>
+{{- $title := .Get "title" -}}
+{{- $picture := resources.Get (.Get "src") -}}
+{{- if not $picture -}}
+  {{- errorf "image shortcode: no picture at assets/%s (%s)" (.Get "src") .Position -}}
+{{- end -}}
+{{- $id := printf "%s-picture" (.Get "name") -}}
+{{- $small := slice -}}
+{{- range slice 320 480 640 -}}
+  {{- $small = $small | append ($picture.Resize (printf "%dx webp" .)) -}}
+{{- end -}}
+{{- $sources := slice -}}
+{{- range $small -}}
+  {{- $sources = $sources | append (printf "%s %dw" .RelPermalink .Width) -}}
+{{- end -}}
+{{- $large := $picture.Process "webp" -}}
+<button type="button" class="image {{ .Get "class" }} enlarge" popovertarget="{{ $id }}" aria-label="{{ i18n "IMAGE_ENLARGE" }}: {{ $title }}">
+  {{- with index $small 0 -}}
+  <img src="{{ .RelPermalink }}" srcset="{{ delimit $sources ", " }}" sizes="(max-width: 980px) 33vw, 320px" width="{{ .Width }}" height="{{ .Height }}" alt="{{ $title }}" loading="lazy">
+  {{- end -}}
+</button>
+<figure id="{{ $id }}" class="enlarged" popover style="--shape: {{ div (float $large.Width) $large.Height }}">
+  <img src="{{ $large.RelPermalink }}" width="{{ $large.Width }}" height="{{ $large.Height }}" alt="{{ $title }}" loading="lazy">
+  <figcaption>{{ $title }}</figcaption>
+  <button type="button" class="enlarged-close" popovertarget="{{ $id }}" popovertargetaction="hide" aria-label="{{ i18n "IMAGE_CLOSE" }}"><span class="icon fa-times"></span></button>
+</figure>

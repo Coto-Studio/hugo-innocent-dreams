@@ -1,0 +1,109 @@
+@use '../libs' as *;
+
+$frame: 4px;
+$caption-height: 3rem;
+$page-margin: 0.625rem;
+
+@mixin fades {
+  opacity: 0;
+  transition: opacity duration(transition) ease,
+              display duration(transition),
+              overlay duration(transition);
+  transition-behavior: allow-discrete;
+}
+
+@mixin faded-in {
+  opacity: 1;
+
+  @starting-style {
+    opacity: 0;
+  }
+}
+
+.enlarge {
+  min-height: 0;
+  padding: 0;
+  line-height: 0;
+  cursor: zoom-in;
+
+  &,
+  &:hover {
+    box-shadow: none;
+  }
+
+  img {
+    height: auto;
+  }
+}
+
+.enlarged {
+  width: min(100vw - #{$page-margin * 2}, (100svh - #{($caption-height + $page-margin) * 2}) * var(--shape));
+  margin: auto;
+  padding: 0;
+  border: 0;
+  overflow: visible;
+  background: none;
+  color: palette(invert, fg);
+  @include fades;
+
+  &::backdrop {
+    background: rgba(0, 0, 0, 0.8);
+    @include fades;
+  }
+
+  &:not(:popover-open) {
+    display: none;
+  }
+
+  &:popover-open {
+    @include faded-in;
+  }
+
+  &:popover-open::backdrop {
+    @include faded-in;
+  }
+
+  img {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    height: auto;
+    border: $frame solid palette(invert, fg);
+    border-radius: 3px;
+  }
+
+  figcaption {
+    padding-right: $caption-height;
+    font-size: 0.8rem;
+    font-weight: font(weight-bold);
+    line-height: $caption-height;
+  }
+}
+
+.enlarged-close {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: $caption-height;
+  min-height: $caption-height;
+  padding: 0;
+  font-size: 1.5rem;
+  line-height: $caption-height;
+  text-align: right;
+
+  &,
+  &:hover {
+    box-shadow: none;
+    color: palette(invert, fg) !important;
+  }
+
+  .icon::before {
+    margin: 0;
+  }
+}
+
+@supports not selector(:popover-open) {
+  .enlarged {
+    display: none;
+  }
+}

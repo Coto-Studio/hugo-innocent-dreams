@@ -4,8 +4,7 @@ ARG ENVIRONMENT=main
 
 ADD --chown=hugo:hugo . . 
 
-RUN hugo mod get && \
-    hugo --minify --environment $ENVIRONMENT
+RUN hugo --minify --environment $ENVIRONMENT
 
 FROM lipanski/docker-static-website:latest
 

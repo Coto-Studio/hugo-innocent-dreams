@@ -1,4 +1,4 @@
-{{ $data := index .Site.Data.forms (.Get "data") }}
+{{ $data := index hugo.Data.forms (.Get "data") }}
 <form class="{{ $data.class | default "long-form" }}" method="post" action="https://submit-form.com/{{ $data.formID }}" data-botpoison-public-key="{{ $data.botpoisonKey }}" data-success-url="{{ absURL "success" }}">
 	<div class="row gtr-uniform">
 		{{ range $data.fields }}

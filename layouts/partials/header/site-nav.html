@@ -1,5 +1,5 @@
 <!-- Nav -->
-{{ $data := index .Site.Data .Site.Language.Lang }}
+{{ $data := index hugo.Data .Site.Language.Lang }}
 <nav id="nav">
     <ul class="links">
       {{ $currentPage := . }}

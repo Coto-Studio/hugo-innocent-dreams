@@ -11,8 +11,15 @@ permissions:
   packages: write
 
 jobs:
+  check:
+    name: Check
+    permissions:
+      contents: read
+    uses: Coto-Studio/workflows/.github/workflows/bun-check-v1.yml@main
+
   cs-docker-imgae-build:
     name: CS Workflow
+    needs: check
     uses: Coto-Studio/workflows/.github/workflows/docker-build-image-v3.yml@main
     secrets:
       OP_SERVICE_ACCOUNT_TOKEN: ${{ secrets.OP_SERVICE_ACCOUNT_TOKEN }}

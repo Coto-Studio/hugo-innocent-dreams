@@ -1,5 +1,14 @@
 {
   "name": "hugo-innocent-dreams",
   "type": "module",
-  "private": true
+  "private": true,
+  "packageManager": "bun@1.5.0",
+  "scripts": {
+    "lint": "bun lint --no-script",
+    "test": "bun test --parallel --timeout 30000",
+    "check": "bun run lint && bun run test"
+  },
+  "devDependencies": {
+    "playwright-core": "1.58.2"
+  }
 }

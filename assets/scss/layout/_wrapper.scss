@@ -31,6 +31,18 @@
     background-attachment: scroll, scroll, scroll;
     z-index: -1;
 
+    // Memory fade effect - the image dissolves at edges like a fading memory
+    // Fades to black - memories slipping into the void
+    $fade-color: #000000;
+
+    // Vignette effect via box-shadow - top, bottom, and subtle sides
+    // Mobile/tablet: top + bottom + gentle side fades
+    box-shadow:
+      inset 0 180px 120px -80px $fade-color,
+      inset 0 -200px 140px -40px $fade-color,
+      inset 80px 0 60px -40px $fade-color,
+      inset -80px 0 60px -40px $fade-color;
+
     @include breakpoint("<=small") {
       background-size: auto, cover, max(135vh, 120%);
       background-position: center, center, right -130px top 0;
@@ -45,18 +57,6 @@
       right: 0;
       margin: 0 auto;
     }
-
-    // Memory fade effect - the image dissolves at edges like a fading memory
-    // Fades to black - memories slipping into the void
-    $fade-color: #000000;
-
-    // Vignette effect via box-shadow - top, bottom, and subtle sides
-    // Mobile/tablet: top + bottom + gentle side fades
-    box-shadow:
-      inset 0 180px 120px -80px $fade-color,
-      inset 0 -200px 140px -40px $fade-color,
-      inset 80px 0 60px -40px $fade-color,
-      inset -80px 0 60px -40px $fade-color;
 
     // Desktop: enhanced side fades via mask-image
     // Creates seamless memory-fade effect without pseudo-element edge artifacts

@@ -44,6 +44,24 @@ The project uses GitHub Actions for CI/CD:
 
 Docker stack deployment template (`docker-stack-op.yaml.tpl`) uses 1Password template syntax (`{{ op://... }}`). The rendered file `docker-stack-op.yaml` is git-ignored.
 
+## Verification
+
+Run the gate before every commit:
+
+```bash
+bun run check
+```
+
+It lints the JavaScript, then tests the site built with the `main` and `dev` settings:
+- `tests/site.test.js` fails on a build error, a new Hugo warning, or a broken internal link, asset or anchor.
+- `tests/forms.test.js` and `tests/modals.test.js` use the forms and modals in headless Chrome. `tests/browser-site.js` fakes submit-form.com and Botpoison and blocks every other outside request, so nothing real is sent. Never test the forms against the real services.
+
+A fresh clone needs `git submodule update --init` and `bun install` first. The gate also needs Bun 1.5+, Hugo, Go (for Hugo modules), Dart Sass and Google Chrome.
+
+Pushes to `main` and `dev` run the same gate through the shared `bun-check-v1.yml` workflow, and nothing deploys if it fails. It uses the Hugo version pinned in the `Dockerfile` and the Dart Sass in that image. To update Hugo, change the tag there.
+
+Known violations are recorded in `eslint-suppressions.json` and `tests/site-baseline.json`, and known bugs as `test.failing`. Fix new findings instead of recording them. When you fix a recorded one, remove its entry or its `.failing`.
+
 ## Architecture
 
 ### Multi-Environment Configuration

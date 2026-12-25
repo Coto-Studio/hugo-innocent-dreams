@@ -65,7 +65,7 @@ With reduced motion, the picture still fades in and out with scrolling, but noth
 - **Red and blue are stored as the difference from a warm gray** of the same brightness (`LEAN`).
 - **A stroke's size also decides when it arrives.** Swapping small strokes for bigger ones makes a layer appear sooner. The shadow's strokes kept their sizes for that reason, so that it still fades in with the man.
 - **The colors of the window and the picture on the wall are in the room's strokes.** No layer goes over them.
-- **What the man and the ghost hide was drawn by hand.** The furniture, the frames and the window light follow the photo `bg_old2.jpg`, and the texture comes from `bg1.webp`. The far end of the couch, seen through the left opening of the chair, is a mirrored copy of the near end, and the rug and the lower floor are made up.
+- **What the man and the ghost hide was drawn by hand.** The furniture, the frames and the window light follow the photo `bg_old2.jpg`, and the texture comes from `bg1.webp`. Through the left opening of his chair, the photo shows a bright white cloth with soft folds. It is drawn as a white coat over the back of a wooden chair. The shape of that chair, the end of the couch, the rug and the lower floor are made up.
 - **Hidden strokes still need plain colors.** The swirl uncovers strokes that nobody sees in the finished picture, so an odd color there shows up beside his face at the end.
 - **The tools that painted it are on the `dream-prototype` branch**, in `prototypes/dream/`, with the approved prototype and its earlier versions. `tools/fewer/` there made this file from the approved painting, and its README says how.
 

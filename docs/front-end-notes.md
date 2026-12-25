@@ -30,7 +30,7 @@ Why some of the front-end code is the way it is. The code has no comments, so qu
 
 ## The dream (homepage)
 
-The homepage opens with a picture painted in WebGL from about 91,000 brush strokes. The reader's scrolling moves it from the title, to the empty room, to the man with his ghost and shadow, to a swirl that closes in on his face. The code is in `assets/js/dream/`, the styles in `assets/scss/layout/_dream.scss` and the markup in `layouts/partials/header/intro.html`.
+The homepage opens with a picture painted in WebGL from about 39,000 brush strokes. The reader's scrolling moves it from the title, to the empty room, to the man with his ghost and shadow, to a swirl that closes in on his face. The code is in `assets/js/dream/`, the styles in `assets/scss/layout/_dream.scss` and the markup in `layouts/partials/header/intro.html`.
 
 ### Timing
 
@@ -56,10 +56,14 @@ With reduced motion, the picture still fades in and out with scrolling, but noth
 ### The strokes file
 
 - **`assets/dream/strokes.bin` is already gzipped**, and the script unzips it, because the web server doesn't compress anything.
-- **Its layout**: four 32-bit counts (room, shadow, ghost, man), then 12 planes with one byte per stroke: x low and high, y low and high, angle, length, bend, radius, red minus green, green, blue minus green, and depth. Positions are half scene pixels, stored as the difference from the stroke before. `unpack()` in `painting.js` reads it.
-- **Order matters.** Later strokes cover earlier ones. The packer only swapped strokes that don't touch, so that neighbors in the file are close together and compress well.
+- **Its layout**: four 32-bit counts (room, shadow, ghost, man), a depth map for each of those layers, then 12 planes with one byte per stroke: size, four bytes of position, angle, length, bend, brightness, red, blue and depth. `unpack()` in `painting.js` reads it, and `LEVELS` there says how many steps each value has.
+- **Order matters.** Later strokes cover earlier ones. Each layer is painted in up to eight passes, and each pass goes from big strokes to small ones. Strokes of one size run in rows 64 steps tall, and a position is stored as the distance from the stroke before. It starts again from zero whenever the size changes.
+- **Positions have a step that grows with the size**, from half a scene pixel to 8. `stepOf()` has to match the packer's `step_of`.
+- **Depth comes from the map**, one value for every 64 scene pixels, and a stroke only stores how far it is from that. The chair is in front of the wall it covers, so its strokes do.
+- **Red and blue are stored as the difference from a warm gray** of the same brightness (`LEAN`).
+- **A stroke's size also decides when it arrives.** Swapping small strokes for bigger ones makes a layer appear sooner. The shadow's strokes kept their sizes for that reason, so that it still fades in with the man.
 - **The colors of the window and the picture on the wall are in the room's strokes.** No layer goes over them.
-- **The tools that painted it are on the `dream-prototype` branch**, in `prototypes/dream/`, with the approved prototype and its earlier versions. The README there says how to rebuild the file.
+- **The tools that painted it are on the `dream-prototype` branch**, in `prototypes/dream/`, with the approved prototype and its earlier versions. `tools/fewer/` there made this file from the approved painting, and its README says how.
 
 ## Settings
 

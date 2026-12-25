@@ -46,11 +46,10 @@ void main() {
   gl_Position = NOWHERE;
   float nearness = traits.x * 1.1 - FOCUS;
   float luck = traits.z;
-  float born = smoothstep(0.0, 0.24, arrived * 1.24 - traits.y * 2.0);
+  float born = smoothstep(0.0, 0.24, arrived * 1.24 - traits.y);
   if (born < 0.004) return;
 
-  vec2 middle = place / 2.0;
-  vec2 rest = middle * spot.z + spot.xy;
+  vec2 rest = place * spot.z + spot.xy;
   vec2 center = whirl(rest);
   vec2 away = (project(center, nearness) - memory.xy) / memory.zw;
   float gone = smoothstep(0.7, 1.1, length(away) + (luck - 0.5) * 0.45 + (1.0 - form.w) * 0.12 + wind * 0.28);
@@ -58,9 +57,9 @@ void main() {
   if (life < 0.004) return;
 
   float loose = drift > 0.0 ? 1.0 - born : 0.0;
-  float a = form.x * 3.12932 + loose * (luck - 0.5) * 2.2;
+  float a = form.x + loose * (luck - 0.5) * 2.2;
   float h = 2.0 * pow(210.0, form.y) * (1.0 - 0.7 * loose) * spot.z;
-  float b = (form.z * 255.0 - 128.0) / 127.0 * 0.6 * h;
+  float b = form.z * 0.6 * h;
   float r = 0.9 * pow(80.0 / 0.9, form.w) * spot.z;
   vec2 along = vec2(cos(a), sin(a));
   vec2 across = vec2(-along.y, along.x);
@@ -78,13 +77,13 @@ void main() {
   local.x = mix(-h, h, corner.x);
   local.y = mix(-r - max(b, 0.0) - pixel, r - min(b, 0.0) + pixel, corner.y);
 
-  vec2 eddy = vec2(sin(middle.y / 210.0 + luck * 5.0), cos(middle.x / 260.0 + fract(luck * 57.0) * 5.0));
+  vec2 eddy = vec2(sin(place.y / 210.0 + luck * 5.0), cos(place.x / 260.0 + fract(luck * 57.0) * 5.0));
   vec2 stray = eddy * loose * loose + vec2(-away.y, away.x) * gone * gone * 0.6;
   vec2 clip = project(center + along * local.x + across * local.y + stray * drift * spot.z, nearness) / viewport * 2.0 - 1.0;
   gl_Position = vec4(clip.x, -clip.y, 0.0, 1.0);
 
   float opacity = life * min(0.62 + 0.38 * r / (24.0 * spot.z), 1.0);
-  if (frayed > 0.0) opacity *= ragged(middle, along, h, r, luck);
+  if (frayed > 0.0) opacity *= ragged(place, along, h, r, luck);
   shape = vec4(h, b, r, opacity);
   pigment = vec4(ink.rgb * GRAIN_LIFT, ink.a);
 }

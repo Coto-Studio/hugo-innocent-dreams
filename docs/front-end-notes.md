@@ -15,6 +15,7 @@ Why some of the front-end code is the way it is. The code has no comments, so qu
 
 ## Scripts
 
+- **jQuery doesn't update itself.** It is one file in the theme, `assets/js/jquery.min.js`, and `hugo mod get` doesn't touch it. The phone menu, the Menu button's background and the parallax use it. To update it, replace that file with the new release in the theme's repository, then commit the new theme version here. `tests/menu.test.js` and `tests/parallax.test.js` cover everything that uses it.
 - **Phone menu** (`assets/js/main.js`): while the menu is open, the theme cancels the next tap outside it. Anything in the menu that opens a modal has to close the menu first.
 - **Parallax** (`assets/js/main.js`) is off on the homepage, which has the dream instead, on high-density screens, where it scrolls poorly, and on phones, Internet Explorer and Edge.
 - **Workarounds for retired browsers** (`assets/js/main.js`): the `wp` check turns off menu transitions on Windows Phone. It does nothing now, because the scripts use syntax that browser can't read, so it can be removed.

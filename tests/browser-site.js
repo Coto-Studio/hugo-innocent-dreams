@@ -7,7 +7,7 @@ const SITE_ORIGIN = new URL(main.baseURL).origin;
 const FORM_ORIGIN = "https://submit-form.com";
 const PUZZLE_ORIGIN = "https://api.botpoison.com";
 const ACTION_TIMEOUT = 10_000;
-const DESKTOP = { width: 1440, height: 900 };
+export const DESKTOP = { width: 1440, height: 900 };
 export const PHONE = { width: 375, height: 812 };
 const DRAWS = ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"];
 const NEVER_DRAWS = ["--disable-3d-apis"];

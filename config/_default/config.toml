@@ -1,4 +1,4 @@
-languageCode = "en-us"
+locale = "en-us"
 tabTitle = "Instructions"
 baseURL = "http://localhost:1313/"
 theme = "hugo-theme-massively"

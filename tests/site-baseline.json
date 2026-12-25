@@ -1,7 +1,4 @@
 {
-  "warnings": [
-    "WARN  deprecated: project config key languageCode was deprecated in Hugo v0.158.0 and will be removed in a future release. Use locale instead.",
-    "WARN  deprecated: project config key languages.en.languageName was deprecated in Hugo v0.158.0 and will be removed in a future release. Use languages.en.label instead."
-  ],
+  "warnings": [],
   "brokenLinks": []
 }

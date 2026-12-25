@@ -10,7 +10,7 @@
       {{ end }}
       {{ if .IsTranslated }}
         {{ range .AllTranslations }}
-        <li {{if eq ($.Site.Language) (.Language)}}class="active"{{end}}><a href='{{ .Permalink }}'>{{ .Language.LanguageName }}</a></li>
+        <li {{if eq ($.Site.Language) (.Language)}}class="active"{{end}}><a href='{{ .Permalink }}'>{{ .Language.Label }}</a></li>
         {{ end }}
       {{ end }}
     </ul>

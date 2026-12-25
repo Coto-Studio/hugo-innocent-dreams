@@ -1,6 +1,6 @@
 import numpy as np, math, time
 from common import *; from eng import *; from measure import LUMA, G, FACEMASK
-import cv2; from opt import Adam, CW
+import opt; from opt import Adam, CW
 WHIRLS = np.array([[440,313,360,-6.5],[680,780,260,5.5],[330,1340,360,-5.5],[2500,580,330,6],[1368,148,300,5],[2040,390,330,-5.5],[2020,1200,400,5],[1250,1450,480,-4.5],[1180,660,320,-5],[1600,850,1100,1.5]], np.float32)
 TURNS = dict(room=((.5,.3,.2),(1440,420),(1900,1700),False), shadow=((1.9,.06,.1),(1900,1700),(700,9000),False), ghost=((.05,.12,.4),(2100,1640),(9000,1150),False), man=((.74,.12,.14),(1660,780),(1100,1100),True))
 smooth = lambda a, b, v: (lambda t: t*t*(3-2*t))(np.clip((v-a)/(b-a), 0, 1))
@@ -42,8 +42,8 @@ class Layer:
         if art: s.toward(ref, A, art)
         t = (s.targets[0][..., :3] @ LUMA).astype(np.float32)*255; v = np.maximum(G(t*t)-G(t)**2, 0); w = 1/(2*v+58.5); row = np.arange(H, dtype=np.float32)[:, None]; seen = np.clip((1890-row)/200, 0, 1)*np.clip((row-40)/110, 0, 1); s.weight = (((1-even)+even*w/w.mean())*(1+(face-1)*G(FACEMASK.astype(np.float32), 25))*(.12+.88*seen**2)).astype(np.float32); s.scale = 1/float(s.weight.sum()*s.cw.sum())
     def toward(s, ref, A, art):
-        q = ref.copy(); q[:, 6:9] = np.clip(q[:, 9:]/1.2, 0, 1); near = call(q, q[:, 9], 0)[..., 0]*1.2; yv, xv = np.mgrid[0:H, 0:W].astype(np.float32); pic = np.load(HERE+'/data/art.npz')[s.name].astype(np.float32); delta = pic-A[..., :3] @ LUMA; delta *= trust(pic, A)*art
-        for i in range(s.calm): d, cx, cy = s.views[i]['at']; s.targets[i] = s.targets[i].copy(); s.targets[i][..., :3] += cv2.remap(delta, xv-((xv+.5-1500)*d-cx*46)*(near-.62), yv-((yv+.5-950)*d-cy*24)*(near-.62), cv2.INTER_LINEAR)[..., None]
+        q = ref.copy(); q[:, 6:9] = np.clip(q[:, 9:]/1.2, 0, 1); near = call(q, q[:, 9], 0)[..., 0]*1.2; yv, xv = np.mgrid[0:H, 0:W].astype(np.float32); pic = np.load(HERE+'/data/target.npz')['room'] if s.name == 'room' else np.load(HERE+'/data/art.npz')[s.name].astype(np.float32); delta = (pic-A[..., :3])*art if s.name == 'room' else ((pic-A[..., :3] @ LUMA)*trust(pic, A)*art)[..., None].repeat(3, 2)
+        for i in range(s.calm): d, cx, cy = s.views[i]['at']; s.targets[i] = s.targets[i].copy(); s.targets[i][..., :3] += cv2.remap(delta, xv-((xv+.5-1500)*d-cx*46)*(near-.62), yv-((yv+.5-950)*d-cy*24)*(near-.62), cv2.INTER_LINEAR)
     def pose(s, P, view, luck=None):
         luck = np.float32(luck) if luck is not None else golden(len(P)) if s.fixed else s.rng.random(len(P), np.float32)
         moving = {k: v for k, v in view.items() if k in ('arrived', 'rise', 'closing')}; solid = life(s.name, P, luck, **moving) if moving or s.name == 'shadow' else None
@@ -71,3 +71,4 @@ def grow(L, P, ad, n, rng):
     t = (T[..., :3] @ LUMA).astype(np.float32) if L.kind != 1 else T[..., 3]; g = G(t, 1.2); gx, gy = cv2.Sobel(g, cv2.CV_32F, 1, 0), cv2.Sobel(g, cv2.CV_32F, 0, 1); a = .5*np.arctan2(2*G(gx*gy, 3), G(gx*gx, 3)-G(gy*gy, 3))+np.pi/2
     near = np.median(P[cKDTree(P[:, :2]).query(np.column_stack([x, y]), k=5)[1], 9], 1); r = np.exp(rng.uniform(np.log(1.2), np.log(4), n))
     new = np.column_stack([x+.5, y+.5, a[y, x], r*rng.uniform(2.5, 6, n), np.zeros(n), r, T[y, x, :3] if L.kind == 0 else np.repeat(t[y, x, None], 3, 1), near, np.zeros(n)]).astype(np.float32); ad.add(n); return np.concatenate([P, new])
+import cv2

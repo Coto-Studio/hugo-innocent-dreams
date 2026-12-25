@@ -16,8 +16,9 @@ if __name__ == '__main__':
     for part in range(o['final']//3): refine(L, hold(P), ad, 1, .3*.05**(part/(o['final']//3)), 1, snap)
     P = settle(snap(hold(P)), spec, 0, paint); np.save(f'{C}/out/{tag}.npy', P); size, bits = price(P, spec, paint); A = L.targets[0] if not o['art'] or not paint else call(ref, ref[:, 9], KIND[name]); B = L.render(P, L.views[0])
     if name == 'shadow': A, B = [np.repeat(x[..., 3:4], 4, 2) for x in (A, B)]
-    rows = [f'{tag} {name} {len(P)} strokes {size/1024:.1f} KB {size*8/len(P):.1f} bits {time.time()-t0:.0f}s', f'  views {L.psnr(P)}', f'  bits {bits}', '  all  '+show(compare(A, B, (A[..., 3] > .5) if name == 'man' else (A[..., 3] > .02) if name in ('ghost', 'shadow') else np.load(C+'/data/zone.npy') == 0))]
+    rows = [f'{tag} {name} {len(P)} strokes {size/1024:.1f} KB {size*8/len(P):.1f} bits {time.time()-t0:.0f}s', f'  views {L.psnr(P)}', f'  bits {bits}', '  all  '+show(compare(A, B, (A[..., 3] > .5) if name == 'man' else (A[..., 3] > .02) if name in ('ghost', 'shadow') else None))]
     if name == 'man': rows.append('  face '+show(compare(A, B, FACEMASK)))
-    if paint: art = np.repeat(np.load(C+'/data/art.npz')[name].astype(np.float32)[..., None], 3, 2); hard = trust(art[..., 0], A) > .5; rows.append('  art  '+show(compare(art, B, hard)));
+    if name == 'room': full = np.dstack([np.load(C+'/data/target.npz')['room'], np.ones((H, W), np.float32)]); rows.append('  art  '+show(compare(full, B)))
+    if name == 'man': art = np.repeat(np.load(C+'/data/art.npz')[name].astype(np.float32)[..., None], 3, 2); hard = trust(art[..., 0], A) > .5; rows.append('  art  '+show(compare(art, B, hard)));
     if name == 'man': rows.append('  art face '+show(compare(art, B, hard & FACEMASK)))
     print('\n'.join(rows), flush=True); open(C+'/ledger.txt', 'a').write('\n'.join(rows)+'\n  '+json.dumps(o)+'\n')

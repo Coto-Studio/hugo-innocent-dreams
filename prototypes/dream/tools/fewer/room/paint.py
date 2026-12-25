@@ -17,7 +17,7 @@ def lay(T, m, seed, spill):
     inside = (m > .5).astype(np.float32); away = cv2.distanceTransform((m < .5).astype(np.uint8), cv2.DIST_L2, 5); TT = np.where(inside > 0, T, -1).astype(np.float32)
     C0 = np.where(inside > 0, T+np.where(T > .5, -.7, .7), -1).astype(np.float32); return paint(C0, TT, np.where(inside > 0, .9, np.where(away > 2, spill, 2.5)).astype(np.float32), inside, FULL, TAU, False, seed)
 all_ = np.ones((H, W), np.float32); ground = lay(G(behind @ LUMA, .6), all_, 70, 25.); chair = lay(goal @ LUMA, (body > .5).astype(np.uint8), 90, 40.); print('ground', len(ground), 'chair', len(chair))
-D = dm.depth(d['rail'], d['floor']); seat = poly([(1244, 640), (1330, 640), (1346, 580), (1376, 580), (1372, 800), (1354, 985), (1300, 985), (1236, 955), (1090, 950), (1090, 640), (1180, 622)], 5)[..., 0]; D = D*(1-seat)+.60*seat
+D = dm.depth(d['rail'], d['floor']); seat = poly([(1244, 640), (1330, 640), (1346, 580), (1376, 580), (1372, 800), (1354, 985), (1300, 985), (1236, 955), (1090, 950), (1090, 640), (1180, 622)], 5)[..., 0]; D = D*(1-seat)+.60*seat; hung = poly([(496, 692), (668, 692), (676, 1086), (490, 1086)], 4)[..., 0]; D = D*(1-hung)+.64*hung
 bodyD = (.80-.10*np.clip((xx*1.6-700)/1100, 0, 1)+.07*np.clip((yy-800)/390, 0, 1)).astype(np.float32)
 def pack(st, d, pic):
     at = lambda a, t: a[np.clip((st[:, 1]+np.sin(st[:, 2])*st[:, 3]*t).astype(int), 0, H-1), np.clip((st[:, 0]+np.cos(st[:, 2])*st[:, 3]*t).astype(int), 0, W-1)]; soft = [G(pic, s) for s in (1, 4, 14)]; k = np.digitize(st[:, 5], [3, 12])

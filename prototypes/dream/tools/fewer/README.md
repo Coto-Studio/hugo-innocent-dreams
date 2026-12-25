@@ -16,7 +16,7 @@ The first command prints where its working files are, and the second one needs t
 | Step | What it does |
 |---|---|
 | `behind.py`, `chair.py`, `depth.py` | Draw the chair in perspective, and set what is near and far |
-| `room/design.py` | Sketches everything the man and the ghost hide, in tones and lines: the desk and what stands on it, the armchair, the rug and the floor follow the photo. The far end of the couch is a mirrored copy of the near end. |
+| `room/design.py` | Sketches everything the man and the ghost hide, in tones and lines: the desk and what stands on it, the armchair, the rug and the floor follow the photo. The white coat on a chair behind him is where the photo shows a bright white cloth. |
 | `room/texture.py` | Fills the sketch with charcoal texture taken from the drawing, matched by tone, direction and roughness |
 | `room/compose.py` | Puts the chair in front |
 | `room/paint.py` | Paints the room in about 76,000 strokes. Every later step aims for this picture. |

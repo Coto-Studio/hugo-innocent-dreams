@@ -21,7 +21,7 @@ Open `index.html`, or the one in any version folder. No server is needed.
 | `v10` | The empty room stays a little longer. |
 | `v11` | The ghost arrives with the man and the shadow, and stays solid at the end instead of swirling. |
 
-The site differs from the approved prototype in a few ways. It has fewer strokes, its file is smaller, and on upright phones and tablets the ghost stands on the right.
+The site differs from the approved prototype in a few ways. It has fewer strokes, its file is smaller, the chair is turned and open like the one in the photo, and on upright phones and tablets the ghost stands on the right.
 
 ## Painting it again
 
@@ -31,7 +31,7 @@ The site differs from the approved prototype in a few ways. It has fewer strokes
 prototypes/dream/tools/build.sh /path/to/output
 ```
 
-It writes two files. `strokes.js` is for the prototype, and `strokes.bin` is for the site, where it goes in `assets/dream/`. Without a path, it replaces the files in this folder. It takes about two minutes.
+It writes two files. `strokes.js` is for the prototype. `strokes.bin` is in the format the site used at first. The site's current file is made from this painting by [`tools/fewer`](tools/fewer/README.md). Without a path, it replaces the files in this folder. It takes about two minutes.
 
 The result looks the same each time but isn't identical, because the painter works on several threads at once. The painting that was approved is the `strokes.js` in this folder.
 
@@ -45,6 +45,6 @@ The result looks the same each time but isn't identical, because the painter wor
 | `paint.py`, `core.py`, `fit.py` | Paint each layer in strokes |
 | `sky.py` | Paints the color in the window and the picture on the wall |
 | `export.py` | Writes `strokes.js` |
-| `pack.py`, `worth.py` | Drop the 15% of thin strokes that matter least, and write `strokes.bin` |
+| `pack.py`, `worth.py` | Drop the 15% of thin strokes that matter least, and write the first `strokes.bin` |
 
-The format of `strokes.bin` is described in `docs/front-end-notes.md` on the `dev` branch.
+The current format of `strokes.bin` is described in `docs/front-end-notes.md` on the `dev` branch.

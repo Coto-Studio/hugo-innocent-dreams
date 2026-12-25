@@ -77,7 +77,7 @@ describe("dream with WebGL", () => {
 
   const scrollToScene = (screens) => visit.page.evaluate((s) => scrollTo(0, s * innerHeight), screens);
   const waitForPicture = async () => {
-    while ((await visit.page.screenshot()).length < BLANK_SCREENSHOT) await visit.page.waitForTimeout(200);
+    while ((await visit.page.screenshot({ timeout: DRAWING_TIMEOUT })).length < BLANK_SCREENSHOT) await visit.page.waitForTimeout(200);
   };
 
   test("replaces the title with the picture as the reader scrolls", async () => {

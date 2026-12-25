@@ -18,8 +18,8 @@ uniform vec4 memory, whirls[10];
 uniform float dolly, arrived, drift, wind, frayed;
 
 flat out vec4 pigment, shape;
-flat out float pixel;
-out vec2 local;
+flat out float pixel, seed;
+out vec2 local, paper;
 
 vec2 whirl(vec2 p) {
   if (wind == 0.0) return p;
@@ -66,7 +66,8 @@ void main() {
   if (wind > 0.0) {
     vec2 tail = whirl(rest - along * h - across * b), head = whirl(rest + along * h - across * b);
     vec2 chord = head - tail;
-    h = clamp(length(chord) * 0.5, r, h * (2.6 - 1.5 * form.w));
+    float longest = mix(420.0, 45.0, smoothstep(0.4, 0.68, wind)) * spot.z;
+    h = clamp(length(chord) * 0.5, r, max(min(h * (2.6 - 1.5 * form.w), longest), r));
     along = chord / max(length(chord), 0.001);
     across = vec2(-along.y, along.x);
     b = clamp(-dot((head + tail) * 0.5 - center, across), -0.7 * h, 0.7 * h);
@@ -79,7 +80,10 @@ void main() {
 
   vec2 eddy = vec2(sin(place.y / 210.0 + luck * 5.0), cos(place.x / 260.0 + fract(luck * 57.0) * 5.0));
   vec2 stray = eddy * loose * loose + vec2(-away.y, away.x) * gone * gone * 0.6;
-  vec2 clip = project(center + along * local.x + across * local.y + stray * drift * spot.z, nearness) / viewport * 2.0 - 1.0;
+  vec2 spread = project(center + along * local.x + across * local.y + stray * drift * spot.z, nearness);
+  vec2 clip = spread / viewport * 2.0 - 1.0;
+  paper = (spread - frame.xy) / frame.z;
+  seed = luck;
   gl_Position = vec4(clip.x, -clip.y, 0.0, 1.0);
 
   float opacity = life * min(0.62 + 0.38 * r / (24.0 * spot.z), 1.0);

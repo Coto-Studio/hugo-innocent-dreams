@@ -30,7 +30,7 @@ Why some of the front-end code is the way it is. The code has no comments, so qu
 
 ## The dream (homepage)
 
-The homepage opens with a picture painted in WebGL from about 39,000 brush strokes. The reader's scrolling moves it from the title, to the empty room, to the man with his ghost and shadow, to a swirl that closes in on his face. The code is in `assets/js/dream/`, the styles in `assets/scss/layout/_dream.scss` and the markup in `layouts/partials/header/intro.html`.
+The homepage opens with a picture painted in WebGL from about 65,000 brush strokes. The reader's scrolling moves it from the title, to the empty room, to the man with his ghost and shadow, to a swirl that closes in on his face. The code is in `assets/js/dream/`, the styles in `assets/scss/layout/_dream.scss` and the markup in `layouts/partials/header/intro.html`.
 
 ### Timing
 
@@ -51,7 +51,9 @@ With reduced motion, the picture still fades in and out with scrolling, but noth
 
 - A frame is drawn only when something changes.
 - The canvas has at most 2 pixels per CSS pixel and 6 million in all. After 8 frames in a row slower than 45 ms, it drops to three quarters of its resolution, and again until it is below half.
-- The paper grain is drawn once over the whole picture. Drawing it in every stroke cost more and looked the same. `GRAIN_LIFT` in `stroke.vert.glsl` makes up for the light it takes away.
+- **The charcoal grain is part of every stroke.** `weaveGrain()` in `painting.js` makes a small noise texture, and `stroke.frag.glsl` reads it twice: once fixed to the paper (`TOOTH`) and once along the stroke (`HAIRS`). `CRUMBLE` breaks up the edges. The strengths were set so that the fine detail measures the same as in `bg1.webp`. Without it, the dark parts look smooth and wet.
+- The veil adds a softer paper grain once over the whole picture. It only darkens, so it hardly shows in the dark parts. `GRAIN_LIFT` in `stroke.vert.glsl` makes up for the light it takes away.
+- **`longest` in `stroke.vert.glsl` limits how far the swirl can stretch a stroke**, and the limit tightens as the swirl winds up. Without it, long strokes stick out around his head as spikes.
 
 ### The strokes file
 
@@ -63,6 +65,8 @@ With reduced motion, the picture still fades in and out with scrolling, but noth
 - **Red and blue are stored as the difference from a warm gray** of the same brightness (`LEAN`).
 - **A stroke's size also decides when it arrives.** Swapping small strokes for bigger ones makes a layer appear sooner. The shadow's strokes kept their sizes for that reason, so that it still fades in with the man.
 - **The colors of the window and the picture on the wall are in the room's strokes.** No layer goes over them.
+- **What the man and the ghost hide was drawn by hand.** The furniture, the frames and the window light follow the photo `bg_old2.jpg`, and the texture comes from `bg1.webp`. The far end of the couch, seen through the left opening of the chair, is a mirrored copy of the near end, and the rug and the lower floor are made up.
+- **Hidden strokes still need plain colors.** The swirl uncovers strokes that nobody sees in the finished picture, so an odd color there shows up beside his face at the end.
 - **The tools that painted it are on the `dream-prototype` branch**, in `prototypes/dream/`, with the approved prototype and its earlier versions. `tools/fewer/` there made this file from the approved painting, and its README says how.
 
 ## Settings

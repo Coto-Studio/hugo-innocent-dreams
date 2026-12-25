@@ -31,6 +31,8 @@ const MAP = { cell: 64, across: 41, down: 30 };
 const GOLDEN = 0.618034;
 const PARALLAX = [46, 24];
 const DOLLY = { from: 0.2, to: -0.12 };
+const GRAIN_SIZE = 256;
+const GRAIN_UNIT = 1;
 const AT_REST = { size: 1, x: 0, y: 0 };
 
 const signed = (byte) => (byte << 24) >> 24;
@@ -107,6 +109,14 @@ export function unpack(buffer) {
   return { strokes, layers };
 }
 
+function weaveGrain(gl) {
+  gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+  const specks = crypto.getRandomValues(new Uint8Array(GRAIN_SIZE ** 2));
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, GRAIN_SIZE, GRAIN_SIZE, 0, gl.RED, gl.UNSIGNED_BYTE, specks);
+  gl.generateMipmap(gl.TEXTURE_2D);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+}
+
 export function createPainting(gl, { strokes, layers }) {
   const { program, at } = link(gl, vertex, fragment);
   const buffer = gl.createBuffer();
@@ -114,6 +124,10 @@ export function createPainting(gl, { strokes, layers }) {
   gl.bufferData(gl.ARRAY_BUFFER, strokes, gl.STATIC_DRAW);
   gl.useProgram(program);
   gl.uniform4fv(at.whirls, WHIRLS.flat());
+  gl.uniform1i(at.grain, GRAIN_UNIT);
+  gl.activeTexture(gl.TEXTURE0 + GRAIN_UNIT);
+  weaveGrain(gl);
+  gl.activeTexture(gl.TEXTURE0);
 
   const size = strokes.BYTES_PER_ELEMENT;
   const hangings = layers.map(({ first }) => {

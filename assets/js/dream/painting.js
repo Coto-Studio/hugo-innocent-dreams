@@ -1,4 +1,4 @@
-import { progress, SCENES } from './story.js';
+import { clamp, progress, SCENES } from './story.js';
 import fragment from './shaders/stroke.frag.glsl';
 import vertex from './shaders/stroke.vert.glsl';
 import { link } from './webgl.js';
@@ -22,88 +22,127 @@ const WHIRLS = [
   [1600, 850, 1100, 1.5],
 ];
 const PLANES = 12;
-const STRIDE = 16;
-const LATEST_TURN = 2;
+const NUMBERS = 13;
+const LEVELS = { size: 63, angle: 180, half: 63, bend: 20, tone: 95, tint: 63, depth: 127 };
+const LEAN = { red: 1.06, blue: 0.91 };
+const SCENE_WIDTH = 2560;
+const BAND = 64;
+const MAP = { cell: 64, across: 41, down: 30 };
 const GOLDEN = 0.618034;
 const PARALLAX = [46, 24];
 const DOLLY = { from: 0.2, to: -0.12 };
+const GRAIN_SIZE = 256;
+const GRAIN_UNIT = 1;
 const AT_REST = { size: 1, x: 0, y: 0 };
 
-const unzigzag = (v) => (v >>> 1) ^ -(v & 1);
+const signed = (byte) => (byte << 24) >> 24;
 
-function turnOf({ order, from, reach, inward }, x, y, radius, luck) {
+function stepOf(size) {
+  const radius = 0.9 * (80 / 0.9) ** (size / LEVELS.size);
+  return 2 ** Math.min(Math.max(Math.round(Math.log2(radius / 16)), -1), 3);
+}
+
+function placeOf(spot, size) {
+  const step = stepOf(size);
+  const columns = SCENE_WIDTH / step + 1;
+  const run = Math.floor(spot / BAND);
+  return [(run % columns) * step, (Math.floor(run / columns) * BAND + (spot % BAND)) * step];
+}
+
+function turnOf({ order, from, reach, inward }, [x, y], radius, luck) {
   const distance = Math.min(Math.hypot((x - from[0]) / reach[0], (y - from[1]) / reach[1]), 1);
   const spread = inward ? 1 - 0.85 * radius : 1;
   return order[0] * (1 - radius) + spread * (order[1] * (inward ? 1 - distance : distance) + order[2] * luck);
 }
 
 function inkOf(ink, red, green, blue) {
-  if (ink === 'paint') return [red, green, blue, 255];
+  if (ink === 'paint') return [red, green, blue, 1];
   return ink === 'chalk' ? [green, green, green, green] : [0, 0, 0, green];
 }
 
 export function unpack(buffer) {
   const counts = new Uint32Array(buffer, 0, LAYERS.length);
   const total = counts.reduce((sum, count) => sum + count, 0);
-  const planes = new Uint8Array(buffer, counts.byteLength);
+  const mapSize = MAP.across * MAP.down;
+  const maps = new Uint8Array(buffer, counts.byteLength, mapSize * LAYERS.length);
+  const planes = new Uint8Array(buffer, counts.byteLength + maps.length);
   if (planes.length !== total * PLANES) throw new Error('The strokes file is incomplete');
 
-  const at = (plane, i) => planes[plane * total + i];
-  const level = (v) => ((v & 63) * 255) / 63;
-  const places = new Uint16Array((total * STRIDE) / 2);
-  const bytes = new Uint8Array(places.buffer);
+  const strokes = new Float32Array(total * NUMBERS);
   const layers = [];
   let i = 0;
-  let x = 0;
-  let y = 0;
-  let depth = 0;
   for (const [index, layer] of LAYERS.entries()) {
     layers.push({ ...layer, first: i, count: counts[index] });
+    let last = -1;
+    let spot = 0;
     for (const end = i + counts[index]; i < end; i++) {
-      x += unzigzag(at(0, i) | (at(1, i) << 8));
-      y += unzigzag(at(2, i) | (at(3, i) << 8));
-      depth = (depth + at(11, i)) & 31;
+      const [size, near, far, farther, farthest, angle, half, bend, tone, red, blue, nearer] = Array.from(
+        { length: PLANES },
+        (_, plane) => planes[plane * total + i],
+      );
+      spot = (size === last ? spot : 0) + (near | (far << 8) | (farther << 16) | (farthest << 24));
+      last = size;
+      const place = placeOf(spot, size);
+      const [column, row] = place.map((v) => Math.floor(v / MAP.cell));
+      const depth = (maps[index * mapSize + row * MAP.across + column] + nearer) & 255;
+      const radius = size / LEVELS.size;
       const luck = (i * GOLDEN) % 1;
-      const turn = turnOf(layer, x / 2, y / 2, at(7, i) / 63, luck);
-      const green = at(9, i);
-      places.set([x, y], (i * STRIDE) / 2);
-      bytes.set(
+      const green = tone / LEVELS.tone;
+      const warm = clamp(green * LEAN.red + signed(red) / LEVELS.tint);
+      const cool = clamp(green * LEAN.blue + signed(blue) / LEVELS.tint);
+      strokes.set(
         [
-          at(4, i) * 2,
-          ...[5, 6, 7].map((plane) => level(at(plane, i))),
-          ...inkOf(layer.ink, level(green + at(8, i)), level(green), level(green + at(10, i))),
-          (depth * 255) / 31,
-          Math.min(turn / LATEST_TURN, 1) * 255,
-          luck * 255,
+          ...place,
+          (angle * Math.PI) / LEVELS.angle,
+          half / LEVELS.half,
+          signed(bend) / LEVELS.bend,
+          radius,
+          ...inkOf(layer.ink, warm, green, cool),
+          depth / LEVELS.depth,
+          turnOf(layer, place, radius, luck),
+          luck,
         ],
-        i * STRIDE + 4,
+        i * NUMBERS,
       );
     }
   }
-  return { bytes, layers };
+  return { strokes, layers };
 }
 
-export function createPainting(gl, { bytes, layers }) {
+function weaveGrain(gl) {
+  gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+  const specks = crypto.getRandomValues(new Uint8Array(GRAIN_SIZE ** 2));
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, GRAIN_SIZE, GRAIN_SIZE, 0, gl.RED, gl.UNSIGNED_BYTE, specks);
+  gl.generateMipmap(gl.TEXTURE_2D);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+}
+
+export function createPainting(gl, { strokes, layers }) {
   const { program, at } = link(gl, vertex, fragment);
   const buffer = gl.createBuffer();
   gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
-  gl.bufferData(gl.ARRAY_BUFFER, bytes, gl.STATIC_DRAW);
+  gl.bufferData(gl.ARRAY_BUFFER, strokes, gl.STATIC_DRAW);
   gl.useProgram(program);
   gl.uniform4fv(at.whirls, WHIRLS.flat());
+  gl.uniform1i(at.grain, GRAIN_UNIT);
+  gl.activeTexture(gl.TEXTURE0 + GRAIN_UNIT);
+  weaveGrain(gl);
+  gl.activeTexture(gl.TEXTURE0);
 
+  const size = strokes.BYTES_PER_ELEMENT;
   const hangings = layers.map(({ first }) => {
     const hanging = gl.createVertexArray();
     gl.bindVertexArray(hanging);
-    const attribute = (name, parts, type, normalized, offset) => {
+    const attribute = (name, parts, offset) => {
       const slot = gl.getAttribLocation(program, name);
       gl.enableVertexAttribArray(slot);
-      gl.vertexAttribPointer(slot, parts, type, normalized, STRIDE, first * STRIDE + offset);
+      gl.vertexAttribPointer(slot, parts, gl.FLOAT, false, NUMBERS * size, (first * NUMBERS + offset) * size);
       gl.vertexAttribDivisor(slot, 1);
     };
-    attribute('place', 2, gl.UNSIGNED_SHORT, false, 0);
-    attribute('form', 4, gl.UNSIGNED_BYTE, true, 4);
-    attribute('ink', 4, gl.UNSIGNED_BYTE, true, 8);
-    attribute('traits', 3, gl.UNSIGNED_BYTE, true, 12);
+    attribute('place', 2, 0);
+    attribute('form', 4, 2);
+    attribute('ink', 4, 6);
+    attribute('traits', 3, 10);
     return hanging;
   });
 
